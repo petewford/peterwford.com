@@ -9,8 +9,8 @@
   --accent: #2443c9;
   --plate: #e6e6df;
 
-  --display: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --body: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --display: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --step--2: 0.75rem;
