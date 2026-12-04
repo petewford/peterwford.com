@@ -16,6 +16,7 @@
   --display-weight: 700;
   --tracking-tight: -.035em;
   --tracking-snug: -.02em;
+  --tracking-caps: .06em;
 
   --step--2: 0.75rem;
   --step--1: 0.875rem;
@@ -136,7 +137,7 @@ img { max-width: 100%; display: block; }
   font-size: var(--step--1); color: var(--muted);
 }
 .section__head h2 { font: inherit; color: var(--ink); margin: 0; }
-.mono { font-family: var(--mono); font-size: var(--step--2); letter-spacing: .01em; }
+.mono { font-family: var(--mono); font-size: var(--step--2); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
 
 /* Work plates */
 .work { display: grid; gap: var(--space-section-m); list-style: none; margin: 0; padding: 0; }
@@ -209,7 +210,7 @@ img { max-width: 100%; display: block; }
 
 .tldr { padding-top: var(--space-section-m); padding-bottom: var(--space-section-xs); }
 .tldr__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--space-2xl); margin: 0; border-top: 1px solid var(--ink); padding-top: var(--space-l); }
-.tldr__grid dt { font-family: var(--mono); font-size: var(--step--2); color: var(--accent); margin-bottom: var(--space-xs); }
+.tldr__grid dt { font-family: var(--mono); font-size: var(--step--2); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-xs); }
 .tldr__grid dd { margin: 0; font-size: var(--step--1); line-height: 1.55; }
 
 .cs-sec { display: grid; grid-template-columns: minmax(0, var(--label-col)) minmax(0, 1fr); gap: var(--space-m) var(--space-4xl); padding-top: var(--space-section-l); padding-bottom: 0; }
