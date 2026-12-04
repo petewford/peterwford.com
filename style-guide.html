@@ -63,17 +63,18 @@
       <div class="cs-sec__label"><span class="mono">02</span><h2 id="sg2">Typefaces</h2></div>
       <div class="cs-sec__body">
         <div class="sg-spec">
-          <p class="sg-spec__meta"><b>--display</b>Newsreader</p>
-          <div class="sg-spec__demo" style="font-family: var(--display); font-size: var(--step-2); line-height: 1.3;">Headlines, the About lede and <em>italic accents</em></div>
+          <p class="sg-spec__meta"><b>--display</b>Inter · <span class="sg-inline-token">--display-weight</span> 500</p>
+          <div class="sg-spec__demo" style="font-family: var(--display); font-weight: var(--display-weight); font-size: var(--step-2); line-height: 1.3; letter-spacing: var(--tracking-snug);">Headlines, section titles and <em>italic accents</em></div>
         </div>
         <div class="sg-spec">
-          <p class="sg-spec__meta"><b>--body</b>Geist</p>
+          <p class="sg-spec__meta"><b>--body</b>Inter · 400</p>
           <div class="sg-spec__demo" style="font-family: var(--body); font-size: var(--step-0);">Body copy, navigation, captions and buttons</div>
         </div>
         <div class="sg-spec">
           <p class="sg-spec__meta"><b>--mono</b>Geist Mono</p>
           <div class="sg-spec__demo mono">Eyebrows, section numbers and small labels</div>
         </div>
+        <p class="sg-note" style="margin-top: var(--space-xl);">Display and body are both Inter; headings differ by weight and tracking. <code>--tracking-tight</code> (-0.035em) goes on <code>--step-3</code> headlines and the stats, <code>--tracking-snug</code> (-0.02em) on <code>--step-2</code>.</p>
       </div>
     </section>
 
@@ -84,11 +85,11 @@
 
         <div class="sg-spec">
           <p class="sg-spec__meta"><b>--step-3</b>clamp(2rem, 4.2vw, 3rem) · <span class="sg-px">…</span><br>.hero h1, .cs-head h1, .contact h2</p>
-          <div class="sg-spec__demo"><span style="font-size: var(--step-3); font-family: var(--display); line-height: 1.15; letter-spacing: -.02em;">Product designer who builds</span></div>
+          <div class="sg-spec__demo"><span style="font-size: var(--step-3); font-family: var(--display); font-weight: var(--display-weight); line-height: 1.1; letter-spacing: var(--tracking-tight);">Product designer who builds</span></div>
         </div>
         <div class="sg-spec">
           <p class="sg-spec__meta"><b>--step-2</b>1.5rem · <span class="sg-px">…</span><br>.about lede, .email, .cs-sec__label h2, h3</p>
-          <div class="sg-spec__demo"><span style="font-size: var(--step-2); font-family: var(--display); line-height: 1.3;">Product designer who builds</span></div>
+          <div class="sg-spec__demo"><span style="font-size: var(--step-2); font-family: var(--display); font-weight: var(--display-weight); line-height: 1.3; letter-spacing: var(--tracking-snug);">Product designer who builds</span></div>
         </div>
         <div class="sg-spec">
           <p class="sg-spec__meta"><b>--step-1</b>1.125rem · <span class="sg-px">…</span><br>long-form prose: .cs-sec__body &gt; p, .insight p, .lede</p>
