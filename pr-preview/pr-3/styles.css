@@ -46,6 +46,7 @@
   --space-hero-gap: clamp(3rem, 9vw, 8rem);
 
   --label-col: 13rem;
+  --work-offset: 50%;
 
   --wrap: 68rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
@@ -143,6 +144,12 @@ img { max-width: 100%; display: block; }
 /* Selected work: a grid of plates, newest first.
    Two columns, one on phones. */
 .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-section-s) var(--space-xl); list-style: none; margin: 0; padding: 0; }
+/* Stagger: the right column starts half a card lower. A transform moves
+   the cards without changing row heights, so date order still runs
+   left to right. Two-column layouts only. */
+@media (min-width: 761px) {
+  .work > li:nth-child(even) { transform: translateY(var(--work-offset)); }
+}
 .plate { display: block; text-decoration: none; color: inherit; }
 .plate__img {
   aspect-ratio: 3 / 2; border-radius: 4px; overflow: hidden;
