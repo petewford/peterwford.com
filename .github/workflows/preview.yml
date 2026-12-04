@@ -1,0 +1,64 @@
+# Deploys each pull request to gh-pages/pr-preview/pr-<number>/ and pins
+# the link at the top of the PR description. The preview is removed when
+# the PR closes.
+name: PR preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# Shared with the deploy workflow so only one job pushes to gh-pages at a time.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    # The token can't push for PRs from forks; this site only takes its own.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Assemble the site
+        if: github.event.action != 'closed'
+        run: bash .github/scripts/assemble-site.sh
+
+      - name: Deploy or remove the preview
+        id: preview
+        uses: rossjrw/pr-preview-action@v1.8.2
+        with:
+          source-dir: _site
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          action: ${{ github.event.action == 'closed' && 'remove' || 'deploy' }}
+          comment: false
+
+      - name: Pin the preview link in the PR description
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          DEPLOYMENT: ${{ steps.preview.outputs.deployment-action }}
+          URL: ${{ steps.preview.outputs.preview-url }}
+        run: |
+          case "$DEPLOYMENT" in
+            deploy) line="🟢 **Live preview: [pr-${PR} preview](${URL})** · built from \`${SHA:0:7}\` · live about a minute after each push" ;;
+            remove) line="⚪ Preview removed when this PR closed." ;;
+            *) exit 0 ;;
+          esac
+
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.body // ""' > body.md
+          LINE="$line" python3 - <<'PY'
+          import os, re
+          block = "<!-- pr-preview:start -->\n" + os.environ["LINE"] + "\n<!-- pr-preview:end -->"
+          body = open("body.md").read()
+          pinned = re.compile(r"<!-- pr-preview:start -->.*?<!-- pr-preview:end -->", re.S)
+          body = pinned.sub(lambda _: block, body, count=1) if pinned.search(body) else block + "\n\n" + body
+          open("body.md", "w").write(body)
+          PY
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$PR" -F body=@body.md --silent
