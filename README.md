@@ -45,3 +45,25 @@ Both use `.github/scripts/assemble-site.sh`, which copies only the files Pages s
 README or workflow files). Previews live under a subfolder, so keep links between pages relative (`./`, not `/`).
 
 If the site moves to a custom domain, set `pages-base-url` in `preview.yml` so the pinned links use it.
+
+## Reviewing a PR
+
+Review the change on the PR's **Live preview** link rather than in the code. Leave comments on the PR's
+**Conversation** tab, one comment per change, so each can be answered with the commit that fixes it.
+
+Every comment should say:
+
+- **What kind it is:** `Change` (do it), `Question` (explain, don't change yet) or `Idea` (optional).
+- **Where it is:** the page or preview URL, the element, and the conditions if it isn't always visible
+  (mobile, tablet, dark mode).
+- **What you want:** the visual result, with exact values (hex, weight, size) when you know them.
+  No need to name CSS classes or tokens.
+- **A screenshot** for anything visual, ideally marked up.
+
+Template:
+
+```
+Change · Homepage → Selected work (mobile)
+The year range wraps under the heading awkwardly. Can it sit on the same line on phones?
+[screenshot]
+```
