@@ -54,22 +54,22 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #111111;
-    --ink: #ededed;
-    --muted: #9a9a9a;
-    --rule: #2a2a2a;
+    --paper: #0b132b;
+    --ink: #e8ecf5;
+    --muted: #9aa3ba;
+    --rule: #243050;
     --accent: #8ea2ff;
-    --plate: #1c1c1c;
+    --plate: #141d38;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #111111;
-  --ink: #ededed;
-  --muted: #9a9a9a;
-  --rule: #2a2a2a;
+  --paper: #0b132b;
+  --ink: #e8ecf5;
+  --muted: #9aa3ba;
+  --rule: #243050;
   --accent: #8ea2ff;
-  --plate: #1c1c1c;
+  --plate: #141d38;
   color-scheme: dark;
 }
 
