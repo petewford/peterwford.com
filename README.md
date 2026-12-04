@@ -32,3 +32,16 @@ so use the server when you want to click through the site as it really behaves.
 ## Editing
 
 Edit the HTML directly. A change pushed to `main` goes live on GitHub Pages within a minute or two.
+
+## Deploys and PR previews
+
+GitHub Pages serves the `gh-pages` branch, not `main`. Two workflows in `.github/workflows/` keep it up to date:
+
+- `deploy.yml` runs on every push to `main` and publishes the site to the root of `gh-pages`.
+- `preview.yml` runs on every pull request. It publishes the PR to `gh-pages/pr-preview/pr-<number>/`, pins a
+  **Live preview** link at the top of the PR description, and removes the preview when the PR closes.
+
+Both use `.github/scripts/assemble-site.sh`, which copies only the files Pages should serve (no `serve.js`,
+README or workflow files). Previews live under a subfolder, so keep links between pages relative (`./`, not `/`).
+
+If the site moves to a custom domain, set `pages-base-url` in `preview.yml` so the pinned links use it.

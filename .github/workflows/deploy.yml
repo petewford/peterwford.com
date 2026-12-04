@@ -1,0 +1,33 @@
+# Publishes main to the gh-pages branch, which GitHub Pages serves.
+# PR previews live in gh-pages/pr-preview/ and are left alone here.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Shared with the preview workflow so only one job pushes to gh-pages at a time.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Assemble the site
+        run: bash .github/scripts/assemble-site.sh
+
+      - name: Publish to gh-pages
+        uses: JamesIves/github-pages-deploy-action@v4.9.0
+        with:
+          branch: gh-pages
+          folder: _site
+          clean-exclude: pr-preview/
+          force: false
