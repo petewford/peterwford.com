@@ -2,12 +2,12 @@
    a Currently/Previously ledger, then work as large stacked plates with
    quiet mono captions underneath. */
 :root {
-  --paper: #f3f3ef;
+  --paper: #ffffff;
   --ink: #1d2433;
   --muted: #6b7180;
-  --rule: #dcdcd4;
+  --rule: #e5e5e5;
   --accent: #2443c9;
-  --plate: #e6e6df;
+  --plate: #f2f2f2;
 
   --display: "Inter", "Helvetica Neue", Arial, sans-serif;
   --body: "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -53,22 +53,22 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #14161b;
-    --ink: #e8e8e2;
-    --muted: #8d93a0;
-    --rule: #2a2d35;
+    --paper: #111111;
+    --ink: #ededed;
+    --muted: #9a9a9a;
+    --rule: #2a2a2a;
     --accent: #8ea2ff;
-    --plate: #1d2027;
+    --plate: #1c1c1c;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #14161b;
-  --ink: #e8e8e2;
-  --muted: #8d93a0;
-  --rule: #2a2d35;
+  --paper: #111111;
+  --ink: #ededed;
+  --muted: #9a9a9a;
+  --rule: #2a2a2a;
   --accent: #8ea2ff;
-  --plate: #1d2027;
+  --plate: #1c1c1c;
   color-scheme: dark;
 }
 
@@ -82,14 +82,6 @@ body {
   color: var(--ink);
   font: 400 var(--step-0)/1.6 var(--body);
   -webkit-font-smoothing: antialiased;
-}
-/* faint paper grain */
-body::before {
-  content: "";
-  position: fixed; inset: 0;
-  pointer-events: none;
-  opacity: .35;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: .2em; transition: color .15s, text-decoration-color .15s; }
