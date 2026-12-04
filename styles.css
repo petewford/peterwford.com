@@ -140,7 +140,7 @@ img { max-width: 100%; display: block; }
 .mono { font-family: var(--mono); font-size: var(--step--2); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
 
 /* Selected work: intro, then a grid of plates newest first.
-   Three columns wide, two on tablets, one on phones. */
+   Two columns, one on phones. */
 .intro {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-m) var(--space-3xl);
   border-top: 1px solid var(--rule); padding-top: var(--space-xl); margin-bottom: var(--space-section-s);
@@ -152,7 +152,7 @@ img { max-width: 100%; display: block; }
 .intro__years { display: block; color: var(--muted); font-weight: 400; }
 .intro p { margin: 0; color: var(--muted); max-width: 40ch; }
 
-.work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-section-s) var(--space-xl); list-style: none; margin: 0; padding: 0; }
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-section-s) var(--space-xl); list-style: none; margin: 0; padding: 0; }
 .plate { display: block; text-decoration: none; color: inherit; }
 .plate__img {
   aspect-ratio: 3 / 2; border-radius: 4px; overflow: hidden;
@@ -290,7 +290,6 @@ img { max-width: 100%; display: block; }
   .fig { margin-left: 0; }
   .tldr__grid { grid-template-columns: 1fr 1fr; }
   .fig--4 .fig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
