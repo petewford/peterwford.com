@@ -131,6 +131,7 @@ img { max-width: 100%; display: block; }
 
 /* Section headings */
 .section { padding-block: var(--space-section-l); }
+.section--flush-top { padding-top: 0; }
 .section__head {
   display: flex; justify-content: space-between; align-items: baseline;
   border-top: 1px solid var(--rule); padding-top: var(--space-m); margin-bottom: var(--space-2xl);
@@ -139,20 +140,9 @@ img { max-width: 100%; display: block; }
 .section__head h2 { font: inherit; color: var(--ink); margin: 0; }
 .mono { font-family: var(--mono); font-size: var(--step--2); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
 
-/* Selected work: intro, then a grid of plates newest first.
-   Three columns wide, two on tablets, one on phones. */
-.intro {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-m) var(--space-3xl);
-  border-top: 1px solid var(--rule); padding-top: var(--space-xl); margin-bottom: var(--space-section-s);
-}
-.intro h2 {
-  font-family: var(--display); font-weight: var(--display-weight); font-size: var(--step-2);
-  line-height: 1.2; letter-spacing: var(--tracking-snug); margin: 0;
-}
-.intro__years { display: block; color: var(--muted); font-weight: 400; }
-.intro p { margin: 0; color: var(--muted); max-width: 40ch; }
-
-.work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-section-s) var(--space-xl); list-style: none; margin: 0; padding: 0; }
+/* Selected work: a grid of plates, newest first.
+   Two columns, one on phones. */
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-section-s) var(--space-xl); list-style: none; margin: 0; padding: 0; }
 .plate { display: block; text-decoration: none; color: inherit; }
 .plate__img {
   aspect-ratio: 3 / 2; border-radius: 4px; overflow: hidden;
@@ -290,13 +280,11 @@ img { max-width: 100%; display: block; }
   .fig { margin-left: 0; }
   .tldr__grid { grid-template-columns: 1fr 1fr; }
   .fig--4 .fig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
   .ledger { grid-template-columns: 1fr 1fr; }
   .work { grid-template-columns: 1fr; }
-  .intro { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
   .nav__links { gap: var(--space-m); }
   .cs-head .ledger { grid-template-columns: 1fr 1fr; }
