@@ -5,6 +5,7 @@ Pete Ford's portfolio. Plain HTML and CSS, hosted on GitHub Pages. There's no bu
 ## Structure
 
 - `index.html` is the homepage.
+- `about.html` is the About page: bio, skills, tools and the Experience table.
 - `add-to-event-organiser-dashboard.html`, `add-to-event-forms.html`, `asos-printerless-returns.html` and `asos-refer-a-friend.html` are the case studies. GitHub Pages serves them without the `.html`, so the old Webflow URLs keep working.
 - `404.html` is the not-found page.
 - `styles.css` holds every style. Colours, fonts and spacing are tokens at the top.
