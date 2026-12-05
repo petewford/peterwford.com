@@ -167,6 +167,12 @@ img { max-width: 100%; display: block; }
 /* About */
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--space-5xl); }
 .about-intro { padding-block: var(--space-section-l) var(--space-section-s); align-items: start; }
+/* The portrait comes first in the source so phones show it above the
+   bio; from 761px up it moves to the right-hand column. */
+@media (min-width: 761px) {
+  .about-intro .portrait { grid-column: 2; grid-row: 1; }
+  .about-intro__copy { grid-column: 1; grid-row: 1; }
+}
 .about__copy p { margin: 0 0 1.1em; max-width: 56ch; }
 .about__copy p:first-child { font-family: var(--display); font-size: var(--step-2); line-height: 1.35; letter-spacing: var(--tracking-snug); }
 
