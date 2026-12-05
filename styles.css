@@ -109,7 +109,7 @@ img { max-width: 100%; display: block; }
 .nav__logo:hover { color: var(--accent); }
 .nav__links { display: flex; align-items: center; gap: var(--space-xl); list-style: none; margin: 0; padding: 0; font-size: var(--step--1); }
 .nav__links a { color: var(--muted); text-decoration: none; }
-.nav__links a:hover, .nav__links a[aria-current="true"] { color: var(--accent); }
+.nav__links a:hover, .nav__links a[aria-current] { color: var(--accent); }
 .theme-toggle {
   border: 0; background: none; color: var(--muted); cursor: pointer;
   width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%;
@@ -165,12 +165,36 @@ img { max-width: 100%; display: block; }
 .plate:hover .plate__title { color: var(--accent); }
 
 /* About */
-.about { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-3xl) var(--space-5xl); }
-.about__copy p { margin: 0 0 1.1em; max-width: 56ch; }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--space-5xl); }
+.about-intro { padding-block: var(--space-section-l) var(--space-section-s); align-items: start; }
+/* The portrait comes first in the source so phones show it above the
+   bio; from 761px up it moves to the right-hand column. */
+@media (min-width: 761px) {
+  .about-intro .portrait { grid-column: 2; grid-row: 1; }
+  .about-intro__copy { grid-column: 1; grid-row: 1; }
+}
+/* One measure for the whole bio, so the larger opening paragraph lines up
+   with the body text instead of running wider. 35rem keeps body lines at
+   about 66 characters. */
+.about__copy { max-width: 35rem; }
+.about__copy p { margin: 0 0 1.1em; }
 .about__copy p:first-child { font-family: var(--display); font-size: var(--step-2); line-height: 1.35; letter-spacing: var(--tracking-snug); }
-.lists { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); font-size: var(--step--1); align-content: start; }
-.lists h3 { font: inherit; color: var(--muted); margin: 0 0 var(--space-xs); }
-.lists ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3xs); }
+
+/* Experience table (About page) */
+.xp { width: 100%; border-collapse: collapse; font-size: var(--step--1); line-height: 1.5; }
+/* Rows sit in the right-hand column, under the portrait, so each role
+   scans as one short line. */
+@media (min-width: 761px) {
+  .split > .xp { grid-column: 2; }
+}
+.xp thead th {
+  font-family: var(--mono); font-size: var(--step--2); font-weight: 400; letter-spacing: var(--tracking-caps);
+  text-transform: uppercase; color: var(--muted); text-align: left;
+  padding: 0 var(--space-m) var(--space-s) 0; border-bottom: 1px solid var(--rule);
+}
+.xp tbody th, .xp td { text-align: left; vertical-align: baseline; padding: var(--space-s) var(--space-m) var(--space-s) 0; border-bottom: 1px solid var(--rule); }
+.xp tbody th { font-weight: 500; width: 30%; }
+.xp th:last-child, .xp td:last-child { text-align: right; padding-right: 0; white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* Contact */
 .contact h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: var(--step-3); line-height: 1.1; letter-spacing: var(--tracking-tight); margin: 0 0 var(--space-m); max-width: 18ch; text-wrap: balance; }
@@ -199,14 +223,13 @@ img { max-width: 100%; display: block; }
 .lede { font-size: var(--step-1); color: var(--muted); }
 
 /* About side */
-.about__side { display: grid; gap: var(--space-2xl); align-content: start; }
-.portrait { width: 9rem; height: 9rem; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; border-radius: 4px; filter: grayscale(1); }
+.portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; border-radius: 4px; filter: grayscale(1); background: var(--plate); }
 
 /* Case study */
 .cs-head { padding: var(--space-section-l) var(--gutter) var(--space-section-s); }
 .back { display: inline-block; font-size: var(--step--1); color: var(--muted); text-decoration: none; margin-bottom: var(--space-3xl); }
 .back:hover { color: var(--accent); }
-.cs-head h1 {
+.cs-head h1, .about-intro h1 {
   font-family: var(--display); font-weight: var(--display-weight); font-size: var(--step-3);
   line-height: 1.1; letter-spacing: var(--tracking-tight); max-width: 24ch; margin: 0 0 var(--space-3xl); text-wrap: balance;
 }
@@ -294,7 +317,7 @@ img { max-width: 100%; display: block; }
 @media (max-width: 760px) {
   .ledger { grid-template-columns: 1fr 1fr; }
   .work { grid-template-columns: 1fr; }
-  .about { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; }
   .nav__links { gap: var(--space-m); }
   .cs-head .ledger { grid-template-columns: 1fr 1fr; }
   .ledger--hero { grid-template-columns: 1fr; row-gap: var(--space-l); }
