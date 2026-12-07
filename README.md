@@ -9,7 +9,7 @@ Pete Ford's portfolio. Plain HTML and CSS, hosted on GitHub Pages. There's no bu
 - `add-to-event-organiser-dashboard.html`, `add-to-event-forms.html`, `asos-printerless-returns.html` and `asos-refer-a-friend.html` are the case studies. GitHub Pages serves them without the `.html`, so the old Webflow URLs keep working.
 - `404.html` is the not-found page.
 - `styles.css` holds every style. Colours, fonts and spacing are tokens at the top.
-- `script.js` handles the phone menu, the Copy email button and reduced-motion handling for videos.
+- `script.js` handles the phone menu, hiding the header on scroll, the Copy email button and reduced-motion handling for videos.
 - `assets/img/<project>/` holds images. Each has a full-size `.webp` (max 2000px wide) and a `-1000.webp` version for smaller screens.
 - `assets/video/` holds `.mp4` videos and their `.webp` poster frames.
 - `assets/docs/` holds PDFs linked from the case studies.
