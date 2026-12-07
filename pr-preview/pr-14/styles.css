@@ -4,11 +4,10 @@
 :root {
   --paper: #ffffff;
   --ink: #1d2433;
-  --muted: #6b7180;
+  --muted: #686e7d;
   --rule: #e5e5e5;
   --accent: #2443c9;
   --plate: #f2f2f2;
-  --surface: #f8f8f8;
   --scrim: rgb(0 0 0 / .18);
 
   --display: "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -74,7 +73,6 @@
     --rule: #243050;
     --accent: #8ea2ff;
     --plate: #141d38;
-    --surface: #141d38;
     --scrim: rgb(0 0 0 / .5);
     --logo-ink-filter: invert(1);
     color-scheme: dark;
@@ -113,7 +111,7 @@ img { max-width: 100%; display: block; }
    sets .is-hidden). Tabbing to it always shows it. */
 .nav.is-hidden:not(:has(:focus-visible)) .wrap { opacity: 0; transform: translateY(-.75rem); filter: blur(6px); }
 .nav.is-hidden:not(:has(:focus-visible)) .wrap > * { pointer-events: none; }
-.nav__pill { display: flex; align-items: center; height: 3rem; border-radius: 999px; background: var(--surface); }
+.nav__pill { display: flex; align-items: center; height: 3rem; border-radius: 999px; background: var(--plate); }
 .nav__logo { display: flex; align-items: center; height: 100%; padding-inline: var(--space-l) var(--space-s); color: var(--ink); text-decoration: none; }
 .nav__logo svg { display: block; width: auto; height: 1.5rem; }
 .nav__logo:hover { color: var(--accent); }
@@ -147,7 +145,7 @@ img { max-width: 100%; display: block; }
   .nav__menu {
     position: absolute; top: var(--nav-h); left: var(--gutter); right: var(--gutter);
     max-height: calc(100vh - var(--nav-h) - var(--space-m)); max-height: calc(100dvh - var(--nav-h) - var(--space-m)); overflow-y: auto;
-    padding: var(--space-2xs) var(--space-l) var(--space-l); border-radius: 1rem; background: var(--surface);
+    padding: var(--space-2xs) var(--space-l) var(--space-l); border-radius: 1rem; background: var(--plate);
     visibility: hidden; opacity: 0; transform: translateY(-.5rem);
     transition: opacity .2s ease-out, transform .3s cubic-bezier(.2,.7,.2,1), visibility 0s .3s;
   }
