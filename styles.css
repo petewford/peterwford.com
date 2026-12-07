@@ -188,6 +188,11 @@ img { max-width: 100%; display: block; }
   line-height: 1.2; letter-spacing: var(--tracking-snug); margin: 0;
 }
 .xp-head span { display: block; color: var(--muted); }
+/* Half the page is too narrow for the table until about 1100px, so below
+   that the heading sits above a full-width table. */
+@media (max-width: 1100px) {
+  .split--xp { grid-template-columns: 1fr; }
+}
 /* Column headers are kept for screen readers but not shown, as on the
    reference: company, role and years read clearly without them. */
 .xp { width: 100%; border-collapse: collapse; border-top: 1px solid var(--rule); line-height: 1.5; }
