@@ -1,15 +1,29 @@
 (function () {
-  var root = document.documentElement;
-
-  var toggle = document.getElementById("theme-toggle");
-  if (toggle) {
-    toggle.addEventListener("click", function () {
-      var current = root.dataset.theme ||
-        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      var next = current === "dark" ? "light" : "dark";
-      root.dataset.theme = next;
-      try { localStorage.setItem("theme", next); } catch (e) {}
+  // Phone menu. Closes on Escape, a tap outside it, following a link,
+  // tabbing out of the header, or widening to the desktop layout.
+  var nav = document.querySelector(".nav");
+  var toggle = document.getElementById("nav-toggle");
+  var menu = document.getElementById("nav-menu");
+  if (nav && toggle && menu) {
+    var isOpen = function () { return nav.classList.contains("is-open"); };
+    var setOpen = function (open) {
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    toggle.addEventListener("click", function () { setOpen(!isOpen()); });
+    document.addEventListener("click", function (e) {
+      if (!isOpen() || toggle.contains(e.target)) return;
+      if (!menu.contains(e.target) || e.target.closest("a")) setOpen(false);
     });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !isOpen()) return;
+      setOpen(false);
+      toggle.focus();
+    });
+    nav.addEventListener("focusout", function (e) {
+      if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) setOpen(false);
+    });
+    window.matchMedia("(min-width: 761px)").addEventListener("change", function () { setOpen(false); });
   }
 
   // Respect reduced motion: stop autoplaying videos and give people controls

@@ -18,23 +18,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=Geist+Mono:wght@400&display=swap">
   <link rel="stylesheet" href="/styles.css">
-  <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
     <div class="wrap">
-      <a class="nav__logo" href="/" aria-label="Pete Ford, home"><svg width="33" height="28" viewBox="0 0 47 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M35.25 8.53293C36.8802 8.53293 38.2029 9.82036 38.2029 11.4072C38.2029 12.994 36.8802 14.2814 35.25 14.2814H14.7644C14.7029 14.2814 14.6721 14.3413 14.6721 14.3713V25.7485L14.7531 25.7488C15.2848 25.751 18.3539 25.7635 21.5411 25.7765L22.0197 25.7784C22.0995 25.7788 22.1794 25.7791 22.2591 25.7794L22.7371 25.7814C25.757 25.7937 28.6106 25.8053 29.2234 25.8079L29.3257 25.8083C29.3386 25.8084 29.3449 25.8084 29.3442 25.8084V31.3174C29.3442 31.3473 29.3135 31.4072 29.252 31.4072H14.6721V34.2814C14.6721 37.4252 12.0576 40 8.79712 40V8.68264C8.79712 8.59281 8.85864 8.53293 8.95092 8.53293H35.25ZM35.25 0C41.7402 0 47 5.11976 47 11.4371L46.9984 11.6282C46.8936 17.8574 41.6746 22.8743 35.25 22.8743H17.7173C17.6865 22.8743 17.625 22.8443 17.625 22.7844V17.2754C17.625 17.2455 17.6558 17.1856 17.7173 17.1856H35.25C38.4797 17.1856 41.125 14.6108 41.125 11.4671C41.125 8.32335 38.5105 5.7485 35.25 5.7485H5.96728C5.90576 5.7485 5.875 5.77844 5.875 5.83832V31.4671C2.64529 31.4671 0 28.9222 0 25.7485V1.0479C0 0.479042 0.492147 0 1.07657 0H35.25Z"/></svg></a>
-      <nav aria-label="Main">
-        <ul class="nav__links">
-          <li><a href="/#work">Work</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/#contact">Contact</a></li>
-          <li><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark mode">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13"/></svg>
-          </button></li>
-        </ul>
-      </nav>
+      <div class="nav__pill">
+        <a class="nav__logo" href="/" aria-label="Pete Ford, home"><svg width="33" height="28" viewBox="0 0 47 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M35.25 8.53293C36.8802 8.53293 38.2029 9.82036 38.2029 11.4072C38.2029 12.994 36.8802 14.2814 35.25 14.2814H14.7644C14.7029 14.2814 14.6721 14.3413 14.6721 14.3713V25.7485L14.7531 25.7488C15.2848 25.751 18.3539 25.7635 21.5411 25.7765L22.0197 25.7784C22.0995 25.7788 22.1794 25.7791 22.2591 25.7794L22.7371 25.7814C25.757 25.7937 28.6106 25.8053 29.2234 25.8079L29.3257 25.8083C29.3386 25.8084 29.3449 25.8084 29.3442 25.8084V31.3174C29.3442 31.3473 29.3135 31.4072 29.252 31.4072H14.6721V34.2814C14.6721 37.4252 12.0576 40 8.79712 40V8.68264C8.79712 8.59281 8.85864 8.53293 8.95092 8.53293H35.25ZM35.25 0C41.7402 0 47 5.11976 47 11.4371L46.9984 11.6282C46.8936 17.8574 41.6746 22.8743 35.25 22.8743H17.7173C17.6865 22.8743 17.625 22.8443 17.625 22.7844V17.2754C17.625 17.2455 17.6558 17.1856 17.7173 17.1856H35.25C38.4797 17.1856 41.125 14.6108 41.125 11.4671C41.125 8.32335 38.5105 5.7485 35.25 5.7485H5.96728C5.90576 5.7485 5.875 5.77844 5.875 5.83832V31.4671C2.64529 31.4671 0 28.9222 0 25.7485V1.0479C0 0.479042 0.492147 0 1.07657 0H35.25Z"/></svg></a>
+        <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span class="nav__bars" aria-hidden="true"></span></button>
+        <nav class="nav__menu" id="nav-menu" aria-label="Main">
+          <ul class="nav__links">
+            <li><a href="/#projects">Projects</a></li>
+            <li><a href="/about">About</a></li>
+          </ul>
+          <ul class="nav__social">
+            <li><a href="mailto:hello@peterwford.com">Email</a></li>
+            <li><a href="https://www.linkedin.com/in/peterwford/">LinkedIn</a></li>
+            <li><a href="https://dribbble.com/pete_ford27">Dribbble</a></li>
+            <li><a href="https://www.instagram.com/petewford/">Instagram</a></li>
+          </ul>
+        </nav>
+      </div>
+      <a class="cta" href="mailto:hello@peterwford.com"><span class="cta__label">Get in touch</span><span class="cta__arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6.5 5H15v8.5"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L15 5M6.5 5H15v8.5"/></svg></span></a>
     </div>
   </header>
 
@@ -42,7 +47,7 @@
     <section class="hero wrap">
       <p class="eyebrow mono">404</p>
       <h1>This page doesn't exist, or it moved when the site was rebuilt.</h1>
-      <p class="lede"><a href="/">Back to the homepage</a> or <a href="/#work">see my work</a>.</p>
+      <p class="lede"><a href="/">Back to the homepage</a> or <a href="/#projects">see my projects</a>.</p>
     </section>
   </main>
   <footer class="footer">
