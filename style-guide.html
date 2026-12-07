@@ -13,49 +13,54 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=Geist+Mono:wght@400&display=swap">
   <link rel="stylesheet" href="styles.css">
-  <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
     <div class="wrap">
-      <a class="nav__logo" href="./" aria-label="Pete Ford, home"><svg width="33" height="28" viewBox="0 0 47 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M35.25 8.53293C36.8802 8.53293 38.2029 9.82036 38.2029 11.4072C38.2029 12.994 36.8802 14.2814 35.25 14.2814H14.7644C14.7029 14.2814 14.6721 14.3413 14.6721 14.3713V25.7485L14.7531 25.7488C15.2848 25.751 18.3539 25.7635 21.5411 25.7765L22.0197 25.7784C22.0995 25.7788 22.1794 25.7791 22.2591 25.7794L22.7371 25.7814C25.757 25.7937 28.6106 25.8053 29.2234 25.8079L29.3257 25.8083C29.3386 25.8084 29.3449 25.8084 29.3442 25.8084V31.3174C29.3442 31.3473 29.3135 31.4072 29.252 31.4072H14.6721V34.2814C14.6721 37.4252 12.0576 40 8.79712 40V8.68264C8.79712 8.59281 8.85864 8.53293 8.95092 8.53293H35.25ZM35.25 0C41.7402 0 47 5.11976 47 11.4371L46.9984 11.6282C46.8936 17.8574 41.6746 22.8743 35.25 22.8743H17.7173C17.6865 22.8743 17.625 22.8443 17.625 22.7844V17.2754C17.625 17.2455 17.6558 17.1856 17.7173 17.1856H35.25C38.4797 17.1856 41.125 14.6108 41.125 11.4671C41.125 8.32335 38.5105 5.7485 35.25 5.7485H5.96728C5.90576 5.7485 5.875 5.77844 5.875 5.83832V31.4671C2.64529 31.4671 0 28.9222 0 25.7485V1.0479C0 0.479042 0.492147 0 1.07657 0H35.25Z"/></svg></a>
-      <nav aria-label="Main">
-        <ul class="nav__links">
-          <li><a href="./#work">Work</a></li>
-          <li><a href="about">About</a></li>
-          <li><a href="./#contact">Contact</a></li>
-          <li><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark mode">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13"/></svg>
-          </button></li>
-        </ul>
-      </nav>
+      <div class="nav__pill">
+        <a class="nav__logo" href="./" aria-label="Pete Ford, home"><svg width="33" height="28" viewBox="0 0 47 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M35.25 8.53293C36.8802 8.53293 38.2029 9.82036 38.2029 11.4072C38.2029 12.994 36.8802 14.2814 35.25 14.2814H14.7644C14.7029 14.2814 14.6721 14.3413 14.6721 14.3713V25.7485L14.7531 25.7488C15.2848 25.751 18.3539 25.7635 21.5411 25.7765L22.0197 25.7784C22.0995 25.7788 22.1794 25.7791 22.2591 25.7794L22.7371 25.7814C25.757 25.7937 28.6106 25.8053 29.2234 25.8079L29.3257 25.8083C29.3386 25.8084 29.3449 25.8084 29.3442 25.8084V31.3174C29.3442 31.3473 29.3135 31.4072 29.252 31.4072H14.6721V34.2814C14.6721 37.4252 12.0576 40 8.79712 40V8.68264C8.79712 8.59281 8.85864 8.53293 8.95092 8.53293H35.25ZM35.25 0C41.7402 0 47 5.11976 47 11.4371L46.9984 11.6282C46.8936 17.8574 41.6746 22.8743 35.25 22.8743H17.7173C17.6865 22.8743 17.625 22.8443 17.625 22.7844V17.2754C17.625 17.2455 17.6558 17.1856 17.7173 17.1856H35.25C38.4797 17.1856 41.125 14.6108 41.125 11.4671C41.125 8.32335 38.5105 5.7485 35.25 5.7485H5.96728C5.90576 5.7485 5.875 5.77844 5.875 5.83832V31.4671C2.64529 31.4671 0 28.9222 0 25.7485V1.0479C0 0.479042 0.492147 0 1.07657 0H35.25Z"/></svg></a>
+        <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span class="nav__bars" aria-hidden="true"></span></button>
+        <nav class="nav__menu" id="nav-menu" aria-label="Main">
+          <ul class="nav__links">
+            <li><a href="./#projects">Projects</a></li>
+            <li><a href="about">About</a></li>
+          </ul>
+          <ul class="nav__social">
+            <li><a href="mailto:hello@peterwford.com">Email</a></li>
+            <li><a href="https://www.linkedin.com/in/peterwford/">LinkedIn</a></li>
+            <li><a href="https://dribbble.com/pete_ford27">Dribbble</a></li>
+            <li><a href="https://www.instagram.com/petewford/">Instagram</a></li>
+          </ul>
+        </nav>
+      </div>
+      <a class="cta" href="mailto:hello@peterwford.com">Get in touch</a>
     </div>
   </header>
 
   <main id="main">
     <header class="cs-head wrap">
-      <a class="back" href="./#work">← All work</a>
+      <a class="back" href="./#projects">← All projects</a>
       <p class="eyebrow mono">Internal reference</p>
       <h1>Style guide</h1>
       <dl class="ledger">
         <div><dt>Purpose</dt><dd>Every token and component on one page</dd></div>
         <div><dt>Source</dt><dd>styles.css, tokens in <span class="sg-inline-token">:root</span></dd></div>
-        <div><dt>Live values</dt><dd>Sizes and colours below are measured from the page, so they follow the theme toggle.</dd></div>
+        <div><dt>Live values</dt><dd>Sizes and colours below are measured from the page, so they follow your light or dark mode setting.</dd></div>
       </dl>
     </header>
 
     <section class="cs-sec wrap" aria-labelledby="sg1">
       <div class="cs-sec__label"><span class="mono">01</span><h2 id="sg1">Colour</h2></div>
       <div class="cs-sec__body">
-        <p class="sg-note">Six tokens carry the whole palette. Each is redefined for dark mode twice: once under <code>prefers-color-scheme</code> and once under <code>[data-theme="dark"]</code>. Toggle the theme in the nav and these swatches update.</p>
+        <p class="sg-note">Six tokens carry the whole palette. Each is redefined for dark mode under <code>prefers-color-scheme</code>. Switch your system between light and dark and these swatches update.</p>
         <ul class="sg-grid">
           <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--paper);"></div><p class="sg-swatch__name">Page background<span class="sg-swatch__token">--paper · <span data-token="--paper">…</span></span></p></li>
           <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--ink);"></div><p class="sg-swatch__name">Primary text<span class="sg-swatch__token">--ink · <span data-token="--ink">…</span></span></p></li>
           <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted);"></div><p class="sg-swatch__name">Secondary text<span class="sg-swatch__token">--muted · <span data-token="--muted">…</span></span></p></li>
           <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--rule);"></div><p class="sg-swatch__name">Hairlines and borders<span class="sg-swatch__token">--rule · <span data-token="--rule">…</span></span></p></li>
           <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--accent);"></div><p class="sg-swatch__name">Links, numbers, insight<span class="sg-swatch__token">--accent · <span data-token="--accent">…</span></span></p></li>
-          <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate);"></div><p class="sg-swatch__name">Image placeholders<span class="sg-swatch__token">--plate · <span data-token="--plate">…</span></span></p></li></ul>
+          <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate);"></div><p class="sg-swatch__name">Image placeholders, header pill and menu<span class="sg-swatch__token">--plate · <span data-token="--plate">…</span></span></p></li></ul>
       </div>
     </section>
 
@@ -96,11 +101,11 @@
           <div class="sg-spec__demo"><span style="font-size: var(--step-1); line-height: 1.65;">Product designer who builds</span></div>
         </div>
         <div class="sg-spec">
-          <p class="sg-spec__meta"><b>--step-0</b>1rem · <span class="sg-px">…</span><br>body, .ledger--hero, .cs-sec__body &gt; ul</p>
+          <p class="sg-spec__meta"><b>--step-0</b>1rem · <span class="sg-px">…</span><br>body, nav, .cta, .ledger--hero, .cs-sec__body &gt; ul</p>
           <div class="sg-spec__demo"><span style="font-size: var(--step-0);">Product designer who builds</span></div>
         </div>
         <div class="sg-spec">
-          <p class="sg-spec__meta"><b>--step--1</b>0.875rem · <span class="sg-px">…</span><br>nav, ledgers, captions, footer, .btn, .tldr dd</p>
+          <p class="sg-spec__meta"><b>--step--1</b>0.875rem · <span class="sg-px">…</span><br>ledgers, captions, footer, .btn, .tldr dd</p>
           <div class="sg-spec__demo"><span style="font-size: var(--step--1);">Product designer who builds</span></div>
         </div>
         <div class="sg-spec">
@@ -113,6 +118,10 @@
     <section class="cs-sec wrap" aria-labelledby="sg4">
       <div class="cs-sec__label"><span class="mono">04</span><h2 id="sg4">Components</h2></div>
       <div class="cs-sec__body">
+        <h3>Header</h3>
+        <p class="sg-note">At the top of every page, this one included. The logo and links share a <code>--plate</code> pill, with the <code>.cta</code> on the right. Up to 760px the links move into a menu opened by the button beside the logo, with the social links below them. The header floats over the page, fading out as you scroll down and back in as you scroll up. <code>--nav-top</code> is the gap above it (16px on phones, 32px from 761px), and <code>--nav-h</code> keeps anchors and sticky labels clear of it.</p>
+        <div class="sg-demo"><a class="cta" href="mailto:hello@peterwford.com">Get in touch</a></div>
+
         <h3>Section head</h3>
         <div class="sg-demo"><div class="section__head"><h2>About</h2><span class="mono">Amsterdam, NL</span></div></div>
 
@@ -142,8 +151,8 @@
           </div>
         </div>
 
-        <h3>Work plate</h3>
-        <p class="sg-note">One card in the Selected work grid: two columns wide, one on phones. In two columns the right-hand cards sit a quarter of a card lower (<code>--work-offset</code>) for a staggered layout. Builds add a ↗ and open in a new tab, with their meta line reading “Website, Year”.</p>
+        <h3>Project plate</h3>
+        <p class="sg-note">One card in the homepage projects grid: two columns wide, one on phones. In two columns the right-hand cards sit a quarter of a card lower (<code>--work-offset</code>) for a staggered layout. Builds add a ↗ and open in a new tab, with their meta line reading “Website, Year”.</p>
         <div class="sg-demo">
           <a class="plate" href="#sg4" style="max-width: 31rem;">
             <div class="plate__img"><img src="assets/img/home/forms.webp" srcset="assets/img/home/forms-1000.webp 1000w, assets/img/home/forms.webp 2000w" sizes="31rem" width="2000" height="1333" alt="" loading="lazy" decoding="async"></div>
@@ -230,9 +239,7 @@
     }
 
     sync();
-    // The toggle flips data-theme on <html>; watch for it.
-    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-    // And follow the OS when no explicit choice has been made.
+    // Follow the OS light/dark setting.
     var mq = window.matchMedia("(prefers-color-scheme: dark)");
     if (mq.addEventListener) mq.addEventListener("change", sync);
     // Re-measure once webfonts land, in case metrics shift the clamp() sizes.
