@@ -54,10 +54,16 @@
      side, on the 8px grid. Gutters sit outside it. */
   --wrap: 77rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  /* Space the floating header takes up at the top of the page. */
-  --nav-h: 5rem;
+  /* Gap above the floating header, and the space it takes up in all:
+     that gap, the 3rem pill and 1rem below. */
+  --nav-top: 1rem;
+  --nav-h: calc(var(--nav-top) + 4rem);
   --logo-ink-filter: none;
   color-scheme: light;
+}
+
+@media (min-width: 761px) {
+  :root { --nav-top: 2rem; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -97,8 +103,16 @@ img { max-width: 100%; display: block; }
 /* Nav: a pill with the logo and links on the left, the CTA on the right.
    The bar itself is transparent and lets clicks through to the page. */
 .nav { position: sticky; top: 0; z-index: 10; pointer-events: none; }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); height: var(--nav-h); }
+.nav .wrap {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-xs);
+  height: var(--nav-h); padding-top: var(--nav-top);
+  transition: opacity .2s ease-out, transform .2s ease-out, filter .2s ease-out;
+}
 .nav__pill, .nav .cta { pointer-events: auto; }
+/* Scrolling down hides the header, scrolling up brings it back (script.js
+   sets .is-hidden). Tabbing to it always shows it. */
+.nav.is-hidden:not(:has(:focus-visible)) .wrap { opacity: 0; transform: translateY(-.75rem); filter: blur(6px); }
+.nav.is-hidden:not(:has(:focus-visible)) .wrap > * { pointer-events: none; }
 .nav__pill { display: flex; align-items: center; height: 3rem; border-radius: 999px; background: var(--surface); }
 .nav__logo { display: flex; align-items: center; height: 100%; padding-inline: var(--space-l) var(--space-s); color: var(--ink); text-decoration: none; }
 .nav__logo svg { display: block; width: auto; height: 1.5rem; }
@@ -114,8 +128,9 @@ img { max-width: 100%; display: block; }
 }
 
 /* Phones: the links and socials become a panel under the bar, opened by
-   the button next to the logo. script.js sets .is-open. */
-@media (max-width: 760px) {
+   the button next to the logo. script.js sets .is-open. Written as "not
+   761px and up" so zoomed, fractional widths can't fall between the two. */
+@media not all and (min-width: 761px) {
   .nav__toggle {
     display: grid; place-items: center; width: 2.75rem; height: 2.5rem; margin-right: var(--space-3xs); padding: 0;
     border: 0; border-radius: .5rem 1.25rem 1.25rem .5rem; background: none; color: var(--ink); cursor: pointer;
@@ -146,24 +161,15 @@ img { max-width: 100%; display: block; }
   .nav.is-open::before { pointer-events: auto; visibility: visible; opacity: 1; transition-delay: 0s; }
 }
 
-/* CTA: one link drawn as a label pill and an arrow circle. On hover the
-   arrow flies out and a second one follows it in. */
-.cta { display: inline-flex; gap: var(--space-3xs); border-radius: 999px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; }
+/* CTA */
+.cta {
+  display: inline-flex; align-items: center; height: 3rem; padding-inline: var(--space-l); border-radius: 999px;
+  background: var(--ink); font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none;
+  transition: background-color .15s;
+}
 .cta, .cta:hover { color: var(--paper); }
+.cta:hover { background: var(--accent); }
 .cta:focus-visible { border-radius: 999px; }
-.cta__label, .cta__arrow { height: 3rem; border-radius: 999px; background: var(--ink); }
-.cta__label { display: flex; align-items: center; padding-inline: var(--space-l); }
-.cta__arrow { position: relative; width: 3rem; overflow: hidden; }
-.cta__arrow svg { position: absolute; inset: 0; margin: auto; transition: transform .4s cubic-bezier(.77,0,.175,1); }
-.cta__arrow svg:last-child { transform: translate(-2.5rem, 2.5rem); }
-@media (hover: hover) {
-  .cta:hover .cta__arrow svg:first-child { transform: translate(2.5rem, -2.5rem); }
-  .cta:hover .cta__arrow svg:last-child { transform: none; }
-}
-/* Very narrow screens, or a page zoomed to 400%: the label alone fits. */
-@media (max-width: 350px) {
-  .cta__arrow { display: none; }
-}
 
 /* Hero */
 .hero { padding-block: var(--space-section-xl) var(--space-section-l); }
