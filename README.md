@@ -14,6 +14,8 @@ Pete Ford's portfolio. Plain HTML and CSS, hosted on GitHub Pages. There's no bu
 - `assets/video/` holds `.mp4` videos and their `.webp` poster frames.
 - `assets/docs/` holds PDFs linked from the case studies.
 - `assets/og/` holds the social share images (1200×630).
+- `.github/pull_request_template.md` is the format for PR descriptions.
+- `CLAUDE.md` holds the instructions Claude Code follows in this repo, including using that format.
 
 ## Previewing locally
 
@@ -43,6 +45,6 @@ GitHub Pages serves the `gh-pages` branch, not `main`. Two workflows in `.github
   **Live preview** link at the top of the PR description, and removes the preview when the PR closes.
 
 Both use `.github/scripts/assemble-site.sh`, which copies only the files Pages should serve (no `serve.js`,
-README or workflow files). Previews live under a subfolder, so keep links between pages relative (`./`, not `/`).
+README, `CLAUDE.md` or workflow files). Previews live under a subfolder, so keep links between pages relative (`./`, not `/`).
 
 If the site moves to a custom domain, set `pages-base-url` in `preview.yml` so the pinned links use it.
