@@ -48,7 +48,8 @@
 
   --work-offset: 25%;
 
-  /* Project articles: text sits at 640px, images break out to 960px. */
+  /* Project articles: text sits at 640px. Images are 640px, 960px or the
+     full --wrap (1232px). */
   --measure: 40rem;
   --measure-wide: 60rem;
 
@@ -315,9 +316,11 @@ img { max-width: 100%; display: block; }
   .portrait { aspect-ratio: 3 / 2; }
 }
 
-/* Project pages: one centred article. Everything sits on --measure except
-   figures, which break out to --measure-wide. Spacing is set here, between
-   the article's children, so the components inside it carry no margins. */
+/* Project pages: one centred article. The head spans --wrap and the text
+   sits on --measure. Figures come in three widths: --measure-wide by
+   default, .fig--text for --measure and .fig--full for --wrap. Spacing is
+   set here, between the article's children, so the components inside it
+   carry no margins. */
 .fig { margin: 0; }
 .article { padding-inline: var(--gutter); }
 .article > * { max-width: var(--measure); margin: 0 auto; }
@@ -325,6 +328,8 @@ img { max-width: 100%; display: block; }
 .article > h2 { margin-top: var(--space-section-l); }
 .article > h2 + * { margin-top: var(--space-s); }
 .article > .fig { max-width: var(--measure-wide); margin-top: var(--space-3xl); }
+.article > .fig--text { max-width: var(--measure); }
+.article > .fig--full, .article > .article__head { max-width: var(--wrap); }
 .article > .fig + *, .article > .insight, .article > .insight + * { margin-top: var(--space-3xl); }
 .article > h2 + .insight, .article > h2 + .stats { margin-top: var(--space-l); }
 .article > .article__head + .fig { margin-top: 0; }
@@ -343,8 +348,7 @@ img { max-width: 100%; display: block; }
   font-family: var(--display); font-weight: var(--display-weight); font-size: var(--step-3);
   line-height: 1.1; letter-spacing: var(--tracking-tight); max-width: 24ch; margin: 0 0 var(--space-3xl); text-wrap: balance;
 }
-.article__head h1 { margin-bottom: var(--space-2xl); }
-.article__head .ledger { grid-template-columns: auto auto minmax(0, 1fr); }
+.article__head .ledger { grid-template-columns: minmax(0, 13rem) minmax(0, 13rem) minmax(0, 22rem); }
 
 .insight { padding: var(--space-l) var(--space-xl); border-radius: 4px; background: var(--plate); }
 .insight p { margin: 0; line-height: 1.65; }
