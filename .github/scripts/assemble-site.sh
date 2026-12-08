@@ -13,5 +13,6 @@ rsync -a \
   --exclude '.gitignore' \
   --exclude '.DS_Store' \
   --exclude 'README.md' \
+  --exclude 'CLAUDE.md' \
   --exclude 'serve.js' \
   ./ _site/
