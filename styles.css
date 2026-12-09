@@ -201,8 +201,9 @@ img { max-width: 100%; display: block; }
 }
 .plate__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .plate:hover .plate__img img { transform: scale(1.015); }
-.plate__cap { display: grid; gap: var(--space-4xs); margin-top: var(--space-s); font-size: var(--step--1); line-height: 1.4; }
-.plate__title { font-weight: 500; }
+/* Caption type and spacing match the next project block (.next__text). */
+.plate__cap { display: grid; gap: var(--space-3xs); margin-top: var(--space-m); }
+.plate__title { font-size: var(--step-1); font-weight: 500; line-height: 1.4; transition: color .15s; }
 .plate__meta { color: var(--muted); }
 .plate:hover .plate__title { color: var(--accent); }
 
