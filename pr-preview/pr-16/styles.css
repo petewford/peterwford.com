@@ -419,6 +419,7 @@ img { max-width: 100%; display: block; }
   .work { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr; }
   .article__head .ledger { grid-template-columns: 1fr 1fr; }
+  .fig--2 .fig__grid { grid-template-columns: 1fr; }
   .fig--4 .fig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .next .plate { grid-template-columns: 1fr; }
   .next__text { padding-bottom: 0; }
