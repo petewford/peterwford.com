@@ -9,6 +9,9 @@
   --accent: #2443c9;
   --plate: #f2f2f2;
   --scrim: rgb(0 0 0 / .18);
+  /* Secondary text on an --ink background (the footer): --muted is too dark
+     there. 60% --paper over --ink, 6.4:1 against --ink. */
+  --muted-on-ink: #a5a7ad;
 
   --display: "Inter", "Helvetica Neue", Arial, sans-serif;
   --body: "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -46,8 +49,8 @@
   --space-section-xl: clamp(3.5rem, 8vw, 6rem);
   --space-hero-gap: clamp(3rem, 9vw, 8rem);
 
-  /* Corner radius. m and xl aren't used yet: they're there for new
-     components, so pick from this scale before adding a value. */
+  /* Corner radius. m isn't used yet: it's there for new components, so
+     pick from this scale before adding a value. */
   --radius-xs: 0.125rem;
   --radius-s: 0.25rem;
   --radius-m: 0.5rem;
@@ -303,23 +306,10 @@ img { max-width: 100%; display: block; }
   .xp tr:not(.xp__more) td:nth-child(2), .xp .xp__more td:first-child { padding-left: calc(1.25rem + var(--space-xs)); }
 }
 
-/* Contact */
-.contact h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: var(--step-3); line-height: 1.1; letter-spacing: var(--tracking-tight); margin: 0 0 var(--space-m); max-width: 18ch; text-wrap: balance; }
-.contact p { color: var(--muted); max-width: 46ch; margin: 0 0 var(--space-2xl); }
-.contact__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-l); }
-.email { font-family: var(--display); letter-spacing: var(--tracking-snug); font-size: var(--step-2); text-decoration: underline; text-decoration-color: var(--rule); }
-.btn {
-  font: 500 var(--step--1) var(--body); color: var(--ink);
-  border: 1px solid var(--rule); background: transparent;
-  padding: var(--space-xs) var(--space-s); border-radius: var(--radius-pill); cursor: pointer;
-}
-.btn:hover { border-color: var(--accent); color: var(--accent); }
-
-/* Icons and icon buttons. Icons are inline SVGs in currentColor: 24px, or
-   20px with .icon--s. An icon button gives the icon a 40px round hit area
-   and goes from muted to ink on hover, like the phone menu's socials. */
+/* Icons and icon buttons. Icons are inline SVGs in currentColor, 24px. An
+   icon button gives the icon a 40px round hit area and goes from muted to
+   ink on hover, like the phone menu's socials. */
 .icon { display: block; flex: none; width: 1.5rem; height: 1.5rem; }
-.icon--s { width: 1.25rem; height: 1.25rem; }
 .icon-btn {
   display: inline-flex; align-items: center; justify-content: center;
   width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: var(--radius-pill);
@@ -328,33 +318,47 @@ img { max-width: 100%; display: block; }
 .icon-btn:hover { color: var(--ink); }
 .icon-btn:focus-visible { border-radius: var(--radius-pill); outline-offset: 0; }
 
-/* Copy button: swaps to a tick and shows "Copied" above for a moment. */
-.copy { position: relative; display: inline-flex; }
-.copy__done { display: none; }
-.copy.is-copied .copy__idle { display: none; }
-.copy.is-copied .copy__done { display: block; }
-.copy.is-failed .copy__idle { display: block; }
-.copy.is-failed .copy__done { display: none; }
-.copy__tip {
-  position: absolute; bottom: 100%; left: 50%; translate: -50% 0;
-  padding: var(--space-3xs) var(--space-xs); border-radius: var(--radius-s);
-  background: var(--ink); color: var(--paper); font-size: var(--step--2); line-height: 1.4; white-space: nowrap;
-  pointer-events: none; opacity: 0; transition: opacity .15s;
+/* Footer: a dark surface that the page slides off at the bottom. The page
+   (main) sits above it with rounded bottom corners; the footer is pinned to
+   the bottom of the window underneath, so scrolling to the end reveals it.
+   It tucks under main's corners so they show on short pages too. Main is
+   at least a window tall, so short pages (404) don't load half-revealed.
+   Pinning is off on short windows, where the footer may not fit. */
+body > main { position: relative; z-index: 1; min-height: calc(100svh - var(--nav-h)); background: var(--paper); border-radius: 0 0 var(--radius-xl) var(--radius-xl); padding-bottom: var(--space-section-l); }
+@media (min-height: 40rem) {
+  body > .footer { position: sticky; bottom: 0; z-index: 0; }
 }
-.copy__tip:empty { padding: 0; }
-.copy.is-copied .copy__tip { opacity: 1; }
-
-/* Footer: © on the left, email and socials on the right. Phones stack the
-   three: ©, then email, then socials. */
-.footer { margin-top: var(--space-section-l); }
-.footer .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); padding-top: var(--space-xl); padding-bottom: var(--space-3xl); font-size: var(--step--1); color: var(--muted); }
+.footer { margin-top: calc(-1 * var(--radius-xl)); padding-top: calc(var(--radius-xl) + var(--space-section-xl)); background: var(--ink); color: var(--paper); overflow-x: clip; }
+.footer .wrap { container-type: inline-size; padding-bottom: var(--space-xl); }
+.footer :focus-visible { outline-color: var(--paper); }
+.footer__label, .footer__hint { color: var(--muted-on-ink); }
+.footer__label { margin: 0 0 var(--space-xs); }
+/* The email spans three quarters of the content width: 75cqi divided by
+   how many ems wide the address is (about 10). A one-off size, like
+   .stat__n, outside the type scale. */
+.footer__email {
+  display: block; padding: 0; border: 0; background: none; color: inherit; cursor: copy;
+  font: var(--display-weight) calc(75cqi / 10)/1.1 var(--display); letter-spacing: var(--tracking-tight);
+  white-space: nowrap; transform-origin: left center; transition: transform .15s ease-out;
+}
+.footer__email:active { transform: scale(.98); }
+.footer__email:focus-visible { outline-offset: .1em; border-radius: var(--radius-s); }
+.footer__email:hover + .footer__hint, .footer__hint.is-copied { color: var(--paper); }
+.footer__hint { display: flex; align-items: center; gap: var(--space-3xs); margin: var(--space-m) 0 0; transition: color .15s; }
+/* A tick appears to the left of "Copied to clipboard". */
+.footer__tick { display: none; flex: none; width: 1rem; height: 1rem; }
+.footer__hint.is-copied .footer__tick { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .footer__hint.is-copied .footer__tick { animation: tick-in .2s ease-out; }
+}
+@keyframes tick-in { from { opacity: 0; transform: scale(.5); } }
+.footer__base { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin-top: var(--space-section-xl); font-size: var(--step--1); color: var(--muted-on-ink); }
 .footer__legal { margin: 0 auto 0 0; }
-.footer__email { display: flex; align-items: center; gap: var(--space-4xs); }
-.footer__email > a { display: inline-flex; align-items: center; gap: var(--space-xs); text-decoration: none; }
-.footer__email > a:hover { color: var(--ink); }
 .footer__social { display: flex; list-style: none; margin: 0 calc(-1 * var(--space-xs)) 0 0; padding: 0; }
+.footer .icon-btn { color: var(--muted-on-ink); }
+.footer .icon-btn:hover { color: var(--paper); }
 @media (max-width: 760px) {
-  .footer .wrap { flex-direction: column; align-items: flex-start; gap: var(--space-xs); padding-bottom: var(--space-xl); }
+  .footer__base { flex-direction: column; align-items: flex-start; }
   .footer__legal { margin: 0; }
   .footer__social { margin: 0 0 0 calc(-1 * var(--space-xs)); }
 }
@@ -469,6 +473,8 @@ img { max-width: 100%; display: block; }
 .sg-spec__meta b { display: block; font-weight: 400; color: var(--ink); }
 .sg-spec__demo { min-width: 0; overflow-wrap: anywhere; }
 
+.sg-demo.sg-demo--footer { padding: 0; overflow: hidden; }
+.sg-demo--footer .footer { margin-top: 0; padding-top: var(--space-section-s); }
 .sg-demo { border: 1px dashed var(--rule); border-radius: var(--radius-s); padding: var(--space-section-xs); margin: 0 0 var(--space-xl); }
 .sg-demo > :first-child { margin-top: 0; }
 .sg-note { font-size: var(--step--1); color: var(--muted); max-width: 48ch; margin: 0 0 var(--space-xl); }
