@@ -16,4 +16,4 @@
 
 -
 
-<!-- End with what was tested (pages, widths, light and dark mode) and what wasn't. -->
+<!-- End with what was tested (pages, widths) and what wasn't. -->
