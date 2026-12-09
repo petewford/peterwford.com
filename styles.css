@@ -46,8 +46,12 @@
   --space-section-xl: clamp(3.5rem, 8vw, 6rem);
   --space-hero-gap: clamp(3rem, 9vw, 8rem);
 
-  --label-col: 13rem;
   --work-offset: 25%;
+
+  /* Project articles: text sits at 640px. Images are 640px, 960px or the
+     full --wrap (1232px). */
+  --measure: 40rem;
+  --measure-wide: 60rem;
 
   /* Content width. 77rem = 1232px: a 1280px container less 24px either
      side, on the 8px grid. Gutters sit outside it. */
@@ -296,66 +300,84 @@ img { max-width: 100%; display: block; }
   .portrait { aspect-ratio: 3 / 2; }
 }
 
-/* Case study */
-.cs-head { padding: var(--space-section-l) var(--gutter) var(--space-section-s); }
-.back { display: inline-block; font-size: var(--step--1); color: var(--muted); text-decoration: none; margin-bottom: var(--space-3xl); }
-.back:hover { color: var(--accent); }
-.cs-head h1, .about-intro h1 {
+/* Project pages: one centred article. The head spans --wrap and the text
+   sits on --measure. Figures come in three widths: --measure-wide by
+   default, .fig--text for --measure and .fig--full for --wrap. Spacing is
+   set here, between the article's children, so the components inside it
+   carry no margins. */
+.fig { margin: 0; }
+.article { padding-inline: var(--gutter); }
+.article > * { max-width: var(--measure); margin: 0 auto; }
+.article > * + * { margin-top: var(--space-l); }
+.article > h2 { margin-top: var(--space-section-l); }
+.article > h2 + * { margin-top: var(--space-s); }
+.article > .fig { max-width: var(--measure-wide); margin-top: var(--space-3xl); }
+.article > .fig--text { max-width: var(--measure); }
+.article > .fig--full, .article > .article__head { max-width: var(--wrap); }
+.article > .fig + *, .article > .insight, .article > .insight + * { margin-top: var(--space-3xl); }
+.article > h2 + .insight, .article > h2 + .stats { margin-top: var(--space-l); }
+.article > .article__head + .fig { margin-top: 0; }
+.article > .fig + h2, .article > .insight + h2 { margin-top: var(--space-section-l); }
+
+.article > p, .article > ul { font-size: var(--step-1); line-height: 1.65; }
+.article > ul { display: grid; gap: var(--space-xs); padding-left: var(--space-l); }
+.article > ul li::marker { color: var(--muted); }
+.article > h2, .sg-sec h2 {
+  font-family: var(--display); font-weight: var(--display-weight); font-size: var(--step-2);
+  line-height: 1.25; letter-spacing: var(--tracking-snug); text-wrap: balance;
+}
+
+.article__head { padding-block: var(--space-section-l) var(--space-section-s); }
+.article__head h1, .about-intro h1 {
   font-family: var(--display); font-weight: var(--display-weight); font-size: var(--step-3);
   line-height: 1.1; letter-spacing: var(--tracking-tight); max-width: 24ch; margin: 0 0 var(--space-3xl); text-wrap: balance;
 }
-.cs-head .ledger { grid-template-columns: minmax(0, 13rem) minmax(0, 13rem) minmax(0, 22rem); }
-.cs-hero { margin: 0 auto; }
-.cs-hero img { width: 100%; height: auto; border-radius: 4px; background: var(--plate); }
+.article__head .ledger { grid-template-columns: minmax(0, 13rem) minmax(0, 13rem) minmax(0, 22rem); }
 
-.tldr { padding-top: var(--space-section-m); padding-bottom: var(--space-section-xs); }
-.tldr__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--space-2xl); margin: 0; border-top: 1px solid var(--ink); padding-top: var(--space-l); }
-.tldr__grid dt { font-family: var(--mono); font-size: var(--step--2); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-xs); }
-.tldr__grid dd { margin: 0; font-size: var(--step--1); line-height: 1.55; }
+.insight { padding: var(--space-l) var(--space-xl); border-radius: 4px; background: var(--plate); }
+.insight p { margin: 0; line-height: 1.65; }
+.insight .insight__label { margin-bottom: var(--space-3xs); font-weight: 500; }
 
-.cs-sec { display: grid; grid-template-columns: minmax(0, var(--label-col)) minmax(0, 1fr); gap: var(--space-m) var(--space-4xl); padding-top: var(--space-section-l); padding-bottom: 0; }
-.cs-sec__label { border-top: 1px solid var(--rule); padding-top: var(--space-m); align-self: start; position: sticky; top: calc(var(--nav-h) + var(--space-xs)); }
-.cs-sec__label .mono { color: var(--muted); }
-.cs-sec__label h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: var(--step-2); letter-spacing: var(--tracking-snug); margin: var(--space-2xs) 0 0; }
-.cs-sec__body { border-top: 1px solid var(--rule); padding-top: var(--space-m); min-width: 0; }
-.cs-sec__body > p, .cs-sec__body > ul, .cs-sec__body > h3, .cs-sec__body > .insight { max-width: 40rem; }
-.cs-sec__body > p { margin: 0 0 1.1em; font-size: var(--step-1); line-height: 1.65; }
-.cs-sec__body > h3 { font-family: var(--display); font-weight: var(--display-weight); font-size: var(--step-2); line-height: 1.25; letter-spacing: var(--tracking-snug); margin: var(--space-4xl) 0 var(--space-s); text-wrap: balance; }
-.cs-sec__body > h3:first-child { margin-top: var(--space-3xs); }
-.cs-sec__body > ul { margin: 0 0 1.5em; padding-left: var(--space-m); display: grid; gap: var(--space-xs); font-size: var(--step-0); }
-.cs-sec__body > ul li::marker { color: var(--muted); }
-
-.insight { margin: var(--space-xl) 0 var(--space-2xl); padding: var(--space-m) var(--space-l) var(--space-l); border-left: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); border-radius: 0 4px 4px 0; }
-.insight p { margin: 0; font-size: var(--step-1); line-height: 1.6; }
-.insight .insight__label { font-size: var(--step--2); color: var(--accent); margin-bottom: var(--space-2xs); }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-xl); margin: var(--space-xs) 0 var(--space-2xl); max-width: 40rem; }
-.stat { display: grid; gap: var(--space-3xs); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-xl); }
+.stat { display: grid; gap: var(--space-3xs); align-content: start; }
 .stat__n { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(2.5rem, 6vw, 3.5rem); line-height: 1; letter-spacing: var(--tracking-tight); color: var(--accent); font-variant-numeric: tabular-nums; }
 .stat__l { font-size: var(--step--1); color: var(--muted); max-width: 22ch; }
 
 .doclink { font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: var(--space-4xs); }
 .doclink:hover { border-color: currentColor; }
 
-/* Figures break out across both columns */
-.fig { margin: var(--space-2xl) 0 var(--space-3xl) calc(-1 * (var(--label-col) + var(--space-4xl))); }
 .fig__grid { display: grid; gap: var(--space-s); align-items: start; }
 .fig--2 .fig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.fig--3 .fig__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .fig--4 .fig__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .fig__cell { background: var(--plate); border-radius: 4px; overflow: hidden; }
 .fig img { width: 100%; height: auto; }
-.fig figcaption { margin-top: var(--space-s); font-size: var(--step--1); color: var(--muted); }
-.fig--video video { display: block; max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: 4px; background: var(--plate); }
-.fig--video { background: var(--plate); border-radius: 4px; padding: var(--space-section-xs); }
-.fig--video figcaption { text-align: center; }
+.fig figcaption { margin-top: var(--space-s); font-size: var(--step--1); color: var(--muted); text-align: center; }
+/* Videos and lone phone screens are capped to the window height and
+   centred on a plate, so they never need scrolling to see whole. */
+.fig--video .fig__cell, .fig--tall .fig__cell { padding: var(--space-section-xs); }
+/* For media with a pure black background, so the plate disappears into it.
+   Black isn't a token: it matches the video, not the palette. */
+.fig--black .fig__cell { background: #000; }
+.fig--video video, .fig--tall img { display: block; width: auto; max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: 4px; }
 
-.next { padding-top: var(--space-section-xl); }
+/* Next project: image on the left, text level with its bottom edge on the
+   right. The whole thing is one link. */
+.next { max-width: calc(var(--measure-wide) + 2 * var(--gutter)); margin: 0 auto; padding: var(--space-section-xl) var(--gutter) var(--space-section-s); }
+.next .plate { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m) var(--space-2xl); align-items: end; }
+.next__text { padding-bottom: var(--space-xs); }
+.next__text p { margin: 0; color: var(--muted); }
+.next__text .next__label { font-size: var(--step--1); }
+.next__text h2 { margin: var(--space-3xs) 0; font-size: var(--step-1); font-weight: 500; line-height: 1.4; transition: color .15s; }
+.next .plate:hover h2 { color: var(--accent); }
 
 /* ---------------------------------------------------------------
    Style guide (internal reference page, /style-guide)
    Layout only: every value below comes from the tokens above.
    --------------------------------------------------------------- */
+.sg { max-width: calc(var(--measure-wide) + 2 * var(--gutter)); margin: 0 auto; padding-inline: var(--gutter); }
+.sg-sec { padding-block: var(--space-m) var(--space-section-l); border-top: 1px solid var(--rule); }
+.sg-sec > h2 { margin: 0 0 var(--space-l); }
+.sg-sec > h3 { margin: var(--space-3xl) 0 var(--space-xs); font-size: var(--step-1); font-weight: 500; line-height: 1.4; }
 .sg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--space-l); margin: 0 0 var(--space-xl); padding: 0; list-style: none; }
 .sg-swatch { display: grid; gap: var(--space-xs); margin: 0; }
 .sg-swatch__chip { height: 4.5rem; border-radius: 4px; border: 1px solid var(--rule); }
@@ -376,20 +398,15 @@ img { max-width: 100%; display: block; }
 .sg-bar { background: color-mix(in srgb, var(--accent) 20%, transparent); border-left: 2px solid var(--accent); height: 1.1rem; border-radius: 0 2px 2px 0; max-width: 100%; }
 .sg-space { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); gap: var(--space-2xs) var(--space-l); align-items: center; font-family: var(--mono); font-size: var(--step--2); color: var(--muted); }
 
-@media (max-width: 960px) {
-  .cs-sec { grid-template-columns: 1fr; gap: 0; }
-  .cs-sec__label { position: static; }
-  .cs-sec__body { border-top: 0; padding-top: var(--space-s); }
-  .fig { margin-left: 0; }
-  .tldr__grid { grid-template-columns: 1fr 1fr; }
-  .fig--4 .fig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 @media (max-width: 760px) {
   .ledger { grid-template-columns: 1fr 1fr; }
   .work { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr; }
-  .cs-head .ledger { grid-template-columns: 1fr 1fr; }
+  .article__head .ledger { grid-template-columns: 1fr 1fr; }
+  .fig--2 .fig__grid { grid-template-columns: 1fr; }
+  .fig--4 .fig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .next .plate { grid-template-columns: 1fr; }
+  .next__text { padding-bottom: 0; }
   .ledger--hero { grid-template-columns: 1fr; row-gap: var(--space-l); }
   .ledger--hero .line { display: inline; }
   .sg-spec { grid-template-columns: 1fr; gap: var(--space-2xs); }
@@ -397,7 +414,5 @@ img { max-width: 100%; display: block; }
 }
 
 @media (max-width: 420px) {
-  .ledger, .cs-head .ledger { grid-template-columns: 1fr; }
-  .tldr__grid { grid-template-columns: 1fr; }
-  .fig--3 .fig__grid { grid-template-columns: 1fr; }
+  .ledger, .article__head .ledger { grid-template-columns: 1fr; }
 }
