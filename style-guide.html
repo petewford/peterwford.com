@@ -141,11 +141,11 @@
       </div>
 
       <h3>Project plate</h3>
-      <p class="sg-note">One card in the homepage projects grid: two columns wide, one on phones. In two columns the right-hand cards sit a quarter of a card lower (<code>--work-offset</code>) for a staggered layout. Builds add a ↗ and open in a new tab, with their meta line reading “Website, Year”.</p>
+      <p class="sg-note">One card in the homepage projects grid: two columns wide, one on phones. In two columns the right-hand cards sit a quarter of a card lower (<code>--work-offset</code>) for a staggered layout. The title is the project page’s heading at <code>--step-1</code> (18px), and the line below reads “Company · Disciplines” at <code>--step-0</code> (16px), the same sizes and spacing as the next project block. Website builds open in a new tab; screen readers hear “(opens in a new tab)”.</p>
       <div class="sg-demo">
         <a class="plate" href="#sg4" style="max-width: 31rem;">
           <div class="plate__img"><img src="assets/img/home/forms.webp" srcset="assets/img/home/forms-1000.webp 1000w, assets/img/home/forms.webp 2000w" sizes="31rem" width="2000" height="1333" alt="" loading="lazy" decoding="async"></div>
-          <div class="plate__cap"><span class="plate__title">Forms</span><span class="plate__meta">Add to Event, 2023–2024</span></div>
+          <div class="plate__cap"><span class="plate__title">Simplifying form flows to drive organiser service requests</span><span class="plate__meta">Add to Event · Research, UX, UI</span></div>
         </a>
       </div>
 
@@ -157,7 +157,7 @@
       </a></div></div>
 
       <h3>Figures</h3>
-      <p class="sg-note">Three widths on project pages: <code>.fig--text</code> (640px) for charts, simple illustrations and lone phone screens, a plain <code>.fig</code> (960px) for most images, and <code>.fig--full</code> (1232px) for the hero and detailed screens. <code>.fig--2</code> and <code>.fig--4</code> sit side by side; on phones, two stack and four become two by two. <code>.fig--video</code> and <code>.fig--tall</code> (a lone phone screen) are capped to the window height and centred on a plate. Add <code>.fig--black</code> when the media has a black background, so the plate matches it.</p>
+      <p class="sg-note">Three widths on project pages: <code>.fig--text</code> (640px) for charts, simple illustrations and lone phone screens, a plain <code>.fig</code> (960px) for most images, and <code>.fig--full</code> (1232px) for the hero and detailed screens. <code>.fig--2</code> and <code>.fig--4</code> sit side by side; on phones, two stack and four become two by two. <code>.fig--video</code> and <code>.fig--tall</code> (a lone phone screen) are capped to the window height and centred on a plate. Add <code>.fig--black</code> when the media has a black background, so the plate matches it. Add <code>.fig--screens</code> to grids of phone screens that already have rounded, transparent corners: the cells drop the plate and the <code>--radius-l</code> clip, so the screens keep their own corners.</p>
       <figure class="fig fig--2"><div class="fig__grid"><div class="fig__cell"><img src="assets/img/home/organiser-dashboard-1000.webp" width="1000" height="750" alt="" loading="lazy" decoding="async"></div><div class="fig__cell"><img src="assets/img/home/refer-a-friend-1000.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"></div></div><figcaption>A two-up figure with its caption</figcaption></figure>
     </section>
 
@@ -197,6 +197,19 @@
         <span>--measure</span><div class="sg-bar" style="width: var(--measure);"></div>
         <span>--measure-wide</span><div class="sg-bar" style="width: var(--measure-wide);"></div>
       </div>
+    </section>
+
+    <section class="sg-sec" aria-labelledby="sg6">
+      <h2 id="sg6">Radius</h2>
+      <p class="sg-note">Six corner sizes. Images, figures, insights and the phone menu use <code>--radius-l</code>; the header, buttons and the copy button are pills. <code>--radius-m</code> and <code>--radius-xl</code> aren’t used yet, so new components have somewhere to go before adding a value. The phone menu button is the one exception: its right-hand corners follow the curve of the header pill.</p>
+      <ul class="sg-grid">
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-xs);"></div><p class="sg-swatch__name">Focus rings<span class="sg-swatch__token">--radius-xs · 2px</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-s);"></div><p class="sg-swatch__name">Skip link<span class="sg-swatch__token">--radius-s · 4px</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-m);"></div><p class="sg-swatch__name">Not used yet<span class="sg-swatch__token">--radius-m · 8px</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-l);"></div><p class="sg-swatch__name">Images, figures, insights and the phone menu<span class="sg-swatch__token">--radius-l · 16px</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-xl);"></div><p class="sg-swatch__name">Not used yet<span class="sg-swatch__token">--radius-xl · 24px</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-pill);"></div><p class="sg-swatch__name">Header, Get in touch and buttons<span class="sg-swatch__token">--radius-pill · fully round</span></p></li>
+      </ul>
     </section>
     </div>
   </main>
