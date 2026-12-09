@@ -49,52 +49,63 @@
     });
   }
 
-  var copy = document.getElementById("copy-email");
-  if (copy) {
-    copy.addEventListener("click", function () {
-      var email = copy.dataset.email;
-      var done = function (label) {
-        copy.textContent = label;
-        setTimeout(function () { copy.textContent = "Copy email"; }, 1800);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(
-          function () { done("Copied"); },
-          function () { done(email); }
-        );
-      } else {
-        done(email);
-      }
-    });
-  }
-
-  // Icon copy buttons (the footer email). The tick and "Copied" tip show
-  // for a moment; if the clipboard is blocked the tip says so instead.
-  document.querySelectorAll("[data-copy]").forEach(function (btn) {
-    var wrap = btn.closest(".copy");
-    var tip = wrap && wrap.querySelector(".copy__tip");
-    if (!wrap || !tip) return;
+  // Footer: the large email copies itself, and the hint below it says so.
+  // Touch screens say "Tap" rather than "Click".
+  var touch = window.matchMedia("(hover: none)").matches;
+  document.querySelectorAll(".footer__email[data-copy]").forEach(function (btn) {
+    var hint = btn.parentNode.querySelector(".footer__hint");
+    if (!hint) return;
+    var idle = touch ? "Tap to copy" : "Click to copy";
+    hint.textContent = idle;
     var timer;
     var show = function (label, ok) {
       clearTimeout(timer);
-      tip.textContent = label;
-      wrap.classList.add("is-copied");
-      wrap.classList.toggle("is-failed", !ok);
+      hint.textContent = label;
+      hint.classList.toggle("is-copied", ok);
       timer = setTimeout(function () {
-        wrap.classList.remove("is-copied", "is-failed");
-        tip.textContent = "";
-      }, 1800);
+        hint.textContent = idle;
+        hint.classList.remove("is-copied");
+      }, 2000);
+    };
+    // Older browsers, and frames that block the Clipboard API, can still
+    // copy from a selected, hidden textarea.
+    var legacyCopy = function (text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position: fixed; top: 0; opacity: 0;";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
+      btn.focus({ preventScroll: true });
+      return ok;
+    };
+    var fallback = function (text) {
+      if (legacyCopy(text)) show("Copied to clipboard", true);
+      else show("Couldn’t copy, sorry", false);
     };
     btn.addEventListener("click", function () {
       var text = btn.dataset.copy;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(
-          function () { show("Copied", true); },
-          function () { show("Couldn’t copy", false); }
+          function () { show("Copied to clipboard", true); },
+          function () { fallback(text); }
         );
       } else {
-        show("Couldn’t copy", false);
+        fallback(text);
       }
     });
   });
+
+  // The footer sits under the page until you reach the bottom, so bring it
+  // into view when the keyboard moves into it.
+  var footer = document.querySelector("body > .footer");
+  if (footer) {
+    footer.addEventListener("focusin", function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY < max - 1) window.scrollTo({ top: max });
+    });
+  }
 })();
