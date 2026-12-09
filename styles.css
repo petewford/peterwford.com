@@ -290,11 +290,49 @@ img { max-width: 100%; display: block; }
 }
 .btn:hover { border-color: var(--accent); color: var(--accent); }
 
-/* Footer */
-.footer { border-top: 1px solid var(--rule); margin-top: var(--space-section-l); }
-.footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-m); padding-top: var(--space-xl); padding-bottom: var(--space-3xl); font-size: var(--step--1); color: var(--muted); }
-.footer ul { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-l); list-style: none; margin: 0; padding: 0; }
-.footer a { text-decoration: none; }
+/* Icons and icon buttons. Icons are inline SVGs in currentColor: 24px, or
+   20px with .icon--s. An icon button gives the icon a 40px round hit area
+   and goes from muted to ink on hover, like the phone menu's socials. */
+.icon { display: block; flex: none; width: 1.5rem; height: 1.5rem; }
+.icon--s { width: 1.25rem; height: 1.25rem; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: var(--radius-pill);
+  background: none; color: var(--muted); cursor: pointer; transition: color .15s;
+}
+.icon-btn:hover { color: var(--ink); }
+.icon-btn:focus-visible { border-radius: var(--radius-pill); outline-offset: 0; }
+
+/* Copy button: swaps to a tick and shows "Copied" above for a moment. */
+.copy { position: relative; display: inline-flex; }
+.copy__done { display: none; }
+.copy.is-copied .copy__idle { display: none; }
+.copy.is-copied .copy__done { display: block; }
+.copy.is-failed .copy__idle { display: block; }
+.copy.is-failed .copy__done { display: none; }
+.copy__tip {
+  position: absolute; bottom: 100%; left: 50%; translate: -50% 0;
+  padding: var(--space-3xs) var(--space-xs); border-radius: var(--radius-s);
+  background: var(--ink); color: var(--paper); font-size: var(--step--2); line-height: 1.4; white-space: nowrap;
+  pointer-events: none; opacity: 0; transition: opacity .15s;
+}
+.copy__tip:empty { padding: 0; }
+.copy.is-copied .copy__tip { opacity: 1; }
+
+/* Footer: © on the left, email and socials on the right. Phones stack the
+   three: ©, then email, then socials. */
+.footer { margin-top: var(--space-section-l); }
+.footer .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); padding-top: var(--space-xl); padding-bottom: var(--space-3xl); font-size: var(--step--1); color: var(--muted); }
+.footer__legal { margin: 0 auto 0 0; }
+.footer__email { display: flex; align-items: center; gap: var(--space-4xs); }
+.footer__email > a { display: inline-flex; align-items: center; gap: var(--space-xs); text-decoration: none; }
+.footer__email > a:hover { color: var(--ink); }
+.footer__social { display: flex; list-style: none; margin: 0 calc(-1 * var(--space-xs)) 0 0; padding: 0; }
+@media (max-width: 760px) {
+  .footer .wrap { flex-direction: column; align-items: flex-start; gap: var(--space-xs); padding-bottom: var(--space-xl); }
+  .footer__legal { margin: 0; }
+  .footer__social { margin: 0 0 0 calc(-1 * var(--space-xs)); }
+}
 
 /* Skip link */
 .skip { position: absolute; left: -999px; top: .5rem; background: var(--ink); color: var(--paper); padding: var(--space-xs) var(--space-s); border-radius: var(--radius-s); z-index: 20; }
