@@ -173,10 +173,11 @@ img { max-width: 100%; display: block; }
 .cta {
   display: inline-flex; align-items: center; height: 3rem; padding-inline: var(--space-l); border-radius: var(--radius-pill);
   background: var(--ink); font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none;
-  transition: background-color .15s;
+  transition: box-shadow .15s;
 }
+/* Stays --ink on hover; the shadow grows instead, like the company pills. */
 .cta, .cta:hover { color: var(--paper); }
-.cta:hover { background: var(--accent); }
+.cta:hover { box-shadow: var(--shadow-m); }
 .cta:focus-visible { border-radius: var(--radius-pill); }
 
 /* Hero */
