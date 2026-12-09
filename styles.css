@@ -57,26 +57,11 @@
      that gap, the 3rem pill and 1rem below. */
   --nav-top: 1rem;
   --nav-h: calc(var(--nav-top) + 4rem);
-  --logo-ink-filter: none;
   color-scheme: light;
 }
 
 @media (min-width: 761px) {
   :root { --nav-top: 2rem; }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0b132b;
-    --ink: #e8ecf5;
-    --muted: #9aa3ba;
-    --rule: #243050;
-    --accent: #8ea2ff;
-    --plate: #141d38;
-    --scrim: rgb(0 0 0 / .5);
-    --logo-ink-filter: invert(1);
-    color-scheme: dark;
-  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -249,9 +234,8 @@ img { max-width: 100%; display: block; }
 .xp tbody th, .xp td { text-align: left; vertical-align: baseline; padding: var(--space-m) var(--space-m) var(--space-m) 0; border-bottom: 1px solid var(--rule); }
 .xp tbody th { font-weight: 500; width: 30%; }
 /* Company marks: decorative (the name follows), full colour, sized to the
-   cap height. Single-colour black marks flip to white in dark mode. */
+   cap height. */
 .xp__logo { display: inline-block; width: 1.25rem; height: 1.25rem; object-fit: contain; vertical-align: -.3em; margin-right: var(--space-xs); }
-.xp__logo--ink { filter: var(--logo-ink-filter); }
 .xp td:last-child { text-align: right; padding-right: 0; white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
 /* A company with several roles gets one row header spanning them, and
    no rule between its roles. */
