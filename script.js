@@ -49,21 +49,23 @@
     });
   }
 
-  // Footer: the large email copies itself, and the hint below it says so.
+  // Footer: the large email copies itself, and the hint below it says so
+  // with a tick.
   // Touch screens say "Tap" rather than "Click".
   var touch = window.matchMedia("(hover: none)").matches;
   document.querySelectorAll(".footer__email[data-copy]").forEach(function (btn) {
     var hint = btn.parentNode.querySelector(".footer__hint");
     if (!hint) return;
+    var hintText = hint.querySelector(".footer__hint-text") || hint;
     var idle = touch ? "Tap to copy" : "Click to copy";
-    hint.textContent = idle;
+    hintText.textContent = idle;
     var timer;
     var show = function (label, ok) {
       clearTimeout(timer);
-      hint.textContent = label;
+      hintText.textContent = label;
       hint.classList.toggle("is-copied", ok);
       timer = setTimeout(function () {
-        hint.textContent = idle;
+        hintText.textContent = idle;
         hint.classList.remove("is-copied");
       }, 2000);
     };
