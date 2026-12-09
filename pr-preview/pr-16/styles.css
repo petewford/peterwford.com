@@ -371,6 +371,9 @@ img { max-width: 100%; display: block; }
 /* Videos and lone phone screens are capped to the window height and
    centred on a plate, so they never need scrolling to see whole. */
 .fig--video .fig__cell, .fig--tall .fig__cell { padding: var(--space-section-xs); }
+/* For media with a pure black background, so the plate disappears into it.
+   Black isn't a token: it matches the video, not the palette. */
+.fig--black .fig__cell { background: #000; }
 .fig--video video, .fig--tall img { display: block; width: auto; max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: 4px; }
 
 /* Next project: image on the left, text level with its bottom edge on the
