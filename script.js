@@ -67,4 +67,34 @@
       }
     });
   }
+
+  // Icon copy buttons (the footer email). The tick and "Copied" tip show
+  // for a moment; if the clipboard is blocked the tip says so instead.
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    var wrap = btn.closest(".copy");
+    var tip = wrap && wrap.querySelector(".copy__tip");
+    if (!wrap || !tip) return;
+    var timer;
+    var show = function (label, ok) {
+      clearTimeout(timer);
+      tip.textContent = label;
+      wrap.classList.add("is-copied");
+      wrap.classList.toggle("is-failed", !ok);
+      timer = setTimeout(function () {
+        wrap.classList.remove("is-copied", "is-failed");
+        tip.textContent = "";
+      }, 1800);
+    };
+    btn.addEventListener("click", function () {
+      var text = btn.dataset.copy;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { show("Copied", true); },
+          function () { show("Couldn’t copy", false); }
+        );
+      } else {
+        show("Couldn’t copy", false);
+      }
+    });
+  });
 })();
