@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..500;1,14..32,500&family=Geist+Mono:wght@400&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -53,45 +53,51 @@
 
     <section class="sg-sec" aria-labelledby="sg1">
       <h2 id="sg1">Colour</h2>
-      <p class="sg-note">Seven tokens carry the whole palette, defined once in <code>:root</code>. The site is light only — there is no dark mode, so these are the values every visitor sees.</p>
+      <p class="sg-note">shadcn/ui’s Zinc theme, with shadcn’s token names and oklch values, so a new preset’s <code>:root</code> can be pasted over them. The palette is monochrome: links darken and titles underline on hover, with no accent colour. Only the tokens the site uses are defined. The preset’s <code>--ring</code> is left out: at 2.6:1 on white it’s too faint for a focus ring, so focus rings use <code>--foreground</code>. The site is light only — there is no dark mode, so these are the values every visitor sees.</p>
       <ul class="sg-grid">
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--paper);"></div><p class="sg-swatch__name">Page background<span class="sg-swatch__token">--paper · <span data-token="--paper">…</span></span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--ink);"></div><p class="sg-swatch__name">Primary text<span class="sg-swatch__token">--ink · <span data-token="--ink">…</span></span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted);"></div><p class="sg-swatch__name">Secondary text<span class="sg-swatch__token">--muted · <span data-token="--muted">…</span></span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--rule);"></div><p class="sg-swatch__name">Hairlines and borders<span class="sg-swatch__token">--rule · <span data-token="--rule">…</span></span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--accent);"></div><p class="sg-swatch__name">Links and numbers<span class="sg-swatch__token">--accent · <span data-token="--accent">…</span></span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate);"></div><p class="sg-swatch__name">Image backgrounds, insights, header pill and menu<span class="sg-swatch__token">--plate · <span data-token="--plate">…</span></span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted-on-ink);"></div><p class="sg-swatch__name">Secondary text on the --ink footer<span class="sg-swatch__token">--muted-on-ink · <span data-token="--muted-on-ink">…</span></span></p></li></ul>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--background);"></div><p class="sg-swatch__name">Page background<span class="sg-swatch__token">--background · <span data-token="--background">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--foreground);"></div><p class="sg-swatch__name">Primary text, results numbers, focus rings and the footer<span class="sg-swatch__token">--foreground · <span data-token="--foreground">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--primary);"></div><p class="sg-swatch__name">Get in touch and the skip link<span class="sg-swatch__token">--primary · <span data-token="--primary">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--primary-foreground);"></div><p class="sg-swatch__name">Text on --primary<span class="sg-swatch__token">--primary-foreground · <span data-token="--primary-foreground">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted);"></div><p class="sg-swatch__name">Image backgrounds, insights, header pill and menu<span class="sg-swatch__token">--muted · <span data-token="--muted">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted-foreground);"></div><p class="sg-swatch__name">Secondary text and the headline’s italic word<span class="sg-swatch__token">--muted-foreground · <span data-token="--muted-foreground">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--border);"></div><p class="sg-swatch__name">Hairlines and borders<span class="sg-swatch__token">--border · <span data-token="--border">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted-foreground-on-muted);"></div><p class="sg-swatch__name">Secondary text on --muted: header links and the phone menu. Not a shadcn token: --muted-foreground with a tenth of --foreground mixed in, for 5.2:1<span class="sg-swatch__token">--muted-foreground-on-muted · <span data-token="--muted-foreground-on-muted">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted-foreground-inverse);"></div><p class="sg-swatch__name">Secondary text on the --foreground footer. Not a shadcn token: it’s Zinc’s dark-theme --muted-foreground<span class="sg-swatch__token">--muted-foreground-inverse · <span data-token="--muted-foreground-inverse">…</span></span></p></li></ul>
     </section>
 
     <section class="sg-sec" aria-labelledby="sg2">
       <h2 id="sg2">Typefaces</h2>
       <div class="sg-spec">
-        <p class="sg-spec__meta"><b>--display</b>Inter · <span class="sg-inline-token">--display-weight</span> 700</p>
-        <div class="sg-spec__demo" style="font-family: var(--display); font-weight: var(--display-weight); font-size: var(--step-2); line-height: 1.3; letter-spacing: var(--tracking-snug);">Headlines, section titles and <em>italic accents</em></div>
+        <p class="sg-spec__meta"><b>--font-heading</b>Inter Display · <span class="sg-inline-token">--font-heading-weight</span> 500</p>
+        <div class="sg-spec__demo" style="font-family: var(--font-heading); font-variation-settings: var(--font-heading-variation); font-weight: var(--font-heading-weight); font-size: var(--step-2); line-height: 1.3; letter-spacing: var(--tracking-snug);">Headlines, section titles and <em>italic accents</em></div>
       </div>
       <div class="sg-spec">
-        <p class="sg-spec__meta"><b>--body</b>Inter · 400</p>
-        <div class="sg-spec__demo" style="font-family: var(--body); font-size: var(--step-0);">Body copy, navigation, captions and buttons</div>
+        <p class="sg-spec__meta"><b>--font-sans</b>Inter · 400 and 500</p>
+        <div class="sg-spec__demo" style="font-family: var(--font-sans); font-size: var(--step-0);">Body copy, navigation, captions and buttons</div>
       </div>
       <div class="sg-spec">
-        <p class="sg-spec__meta"><b>--mono</b>Geist Mono · uppercase</p>
+        <p class="sg-spec__meta"><b>--font-mono</b>Geist Mono · uppercase</p>
         <div class="sg-spec__demo mono">Eyebrows and small labels</div>
       </div>
-      <p class="sg-note" style="margin-top: var(--space-xl);">Display and body are both Inter; headings differ by weight and tracking. <code>--tracking-tight</code> (-0.035em) goes on <code>--step-3</code> headlines and the stats, <code>--tracking-snug</code> (-0.02em) on <code>--step-2</code>. Mono labels are uppercase with <code>--tracking-caps</code> (0.06em); token names in this guide stay as written, since they are code.</p>
+      <p class="sg-note" style="margin-top: var(--space-xl);">Body text is Inter and headings are Inter Display, set as on the Margin Framer template. Both are one Google Fonts family: Inter Display is its optical size at 32 (<code>--font-heading-variation</code>) and body text sits at 14 (<code>--font-sans-variation</code>). <code>--tracking-tight</code> (-0.035em) goes on <code>--step-4</code> headlines and the stats, <code>--tracking-snug</code> (-0.02em) on <code>--step-2</code>. Mono labels are uppercase with <code>--tracking-caps</code> (0.06em); token names in this guide stay as written, since they are code.</p>
     </section>
 
     <section class="sg-sec" aria-labelledby="sg3">
       <h2 id="sg3">Type scale</h2>
-      <p class="sg-note">Six <code>--step</code> tokens, smallest to largest. Every font size in styles.css now resolves to one of these — the exceptions are <code>.stat__n</code>, a one-off display size for the big results numbers, and <code>.footer__email</code>, which is sized to span three quarters of the footer’s width.</p>
+      <p class="sg-note">Seven <code>--step</code> tokens, smallest to largest. Every font size in styles.css now resolves to one of these — the exceptions are <code>.stat__n</code>, a one-off display size for the big results numbers, and <code>.footer__email</code>, which is sized to span three quarters of the footer’s width.</p>
 
       <div class="sg-spec">
-        <p class="sg-spec__meta"><b>--step-3</b>clamp(2rem, 4.2vw, 3rem) · <span class="sg-px">…</span><br>.hero h1, .article__head h1</p>
-        <div class="sg-spec__demo"><span style="font-size: var(--step-3); font-family: var(--display); font-weight: var(--display-weight); line-height: 1.1; letter-spacing: var(--tracking-tight);">Product designer who builds</span></div>
+        <p class="sg-spec__meta"><b>--step-4</b>clamp(2.25rem, 5.5vw, 4.5rem) · <span class="sg-px">…</span><br>.hero h1 (homepage, 404), .about-intro h1, .article__head h1 (project pages)</p>
+        <div class="sg-spec__demo"><span style="font-size: var(--step-4); font-family: var(--font-heading); font-variation-settings: var(--font-heading-variation); font-weight: var(--font-heading-weight); line-height: 1.1; letter-spacing: var(--tracking-tight);">Product designer who builds</span></div>
+      </div>
+      <div class="sg-spec">
+        <p class="sg-spec__meta"><b>--step-3</b>clamp(2rem, 4.2vw, 3rem) · <span class="sg-px">…</span><br>Not used yet</p>
+        <div class="sg-spec__demo"><span style="font-size: var(--step-3); font-family: var(--font-heading); font-variation-settings: var(--font-heading-variation); font-weight: var(--font-heading-weight); line-height: 1.1; letter-spacing: var(--tracking-tight);">Product designer who builds</span></div>
       </div>
       <div class="sg-spec">
         <p class="sg-spec__meta"><b>--step-2</b>1.5rem · <span class="sg-px">…</span><br>.article &gt; h2, .xp-head</p>
-        <div class="sg-spec__demo"><span style="font-size: var(--step-2); font-family: var(--display); font-weight: var(--display-weight); line-height: 1.3; letter-spacing: var(--tracking-snug);">Product designer who builds</span></div>
+        <div class="sg-spec__demo"><span style="font-size: var(--step-2); font-family: var(--font-heading); font-variation-settings: var(--font-heading-variation); font-weight: var(--font-heading-weight); line-height: 1.3; letter-spacing: var(--tracking-snug);">Product designer who builds</span></div>
       </div>
       <div class="sg-spec">
         <p class="sg-spec__meta"><b>--step-1</b>1.125rem · <span class="sg-px">…</span><br>article text and lists, .next h2, .lede</p>
@@ -107,14 +113,14 @@
       </div>
       <div class="sg-spec">
         <p class="sg-spec__meta"><b>--step--2</b>0.75rem · <span class="sg-px">…</span><br>eyebrows, small labels, the footer’s copy hint</p>
-        <div class="sg-spec__demo"><span style="font-size: var(--step--2); font-family: var(--mono);">Product designer who builds</span></div>
+        <div class="sg-spec__demo"><span style="font-size: var(--step--2); font-family: var(--font-mono);">Product designer who builds</span></div>
       </div>
     </section>
 
     <section class="sg-sec" aria-labelledby="sg4">
       <h2 id="sg4">Components</h2>
       <h3>Header</h3>
-      <p class="sg-note">At the top of every page, this one included. The logo and links share a <code>--plate</code> pill, with the <code>.cta</code> on the right. Up to 760px the links move into a menu opened by the button beside the logo, with the social links below them. The header floats over the page, fading out as you scroll down and back in as you scroll up. <code>--nav-top</code> is the gap above it (16px on phones, 32px from 761px), and <code>--nav-h</code> keeps anchors clear of it.</p>
+      <p class="sg-note">At the top of every page, this one included. The logo and links share a <code>--muted</code> pill, with the <code>.cta</code> on the right. Up to 760px the links move into a menu opened by the button beside the logo, with the social links below them. The header floats over the page, fading out as you scroll down and back in as you scroll up. <code>--nav-top</code> is the gap above it (16px on phones, 32px from 761px), and <code>--nav-h</code> keeps anchors clear of it.</p>
       <div class="sg-demo"><a class="cta" href="mailto:hello@peterwford.com">Get in touch</a></div>
 
       <h3>Section head</h3>
@@ -128,11 +134,11 @@
       <div class="sg-demo"><table class="xp"><thead class="sr-only"><tr><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Years</th></tr></thead><tbody><tr><th scope="row"><img class="xp__logo" src="assets/img/logos/angi.svg" alt="" width="20" height="20">Angi</th><td>Senior Product Designer</td><td>2025–Present</td></tr><tr class="xp__first"><th scope="row" rowspan="2"><img class="xp__logo" src="assets/img/logos/asos.svg" alt="" width="20" height="20">ASOS</th><td>Junior UX/UI Designer</td><td>2018–2019</td></tr><tr class="xp__more"><td>UX/UI Designer, Intern</td><td>2017</td></tr></tbody></table></div>
 
       <h3>Company pill</h3>
-      <p class="sg-note">Used in the homepage Currently and Previously ledger: a company’s logo and name, set inline in the sentence and linking to the company’s site in a new tab. Logos are decorative (<code>alt=""</code>, files in <code>assets/img/logos/</code>) and screen readers hear “(opens in a new tab)”. A <code>--rule</code> border and <code>--shadow-xs</code> at rest; on hover the shadow grows to <code>--shadow-m</code> and the text stays <code>--ink</code>. The hero ledger’s lines are 40px tall to make room for them when they wrap.</p>
+      <p class="sg-note">Used in the homepage Currently and Previously ledger: a company’s logo and name, set inline in the sentence and linking to the company’s site in a new tab. Logos are decorative (<code>alt=""</code>, files in <code>assets/img/logos/</code>) and screen readers hear “(opens in a new tab)”. A <code>--border</code> border and <code>--shadow-xs</code> at rest; on hover the shadow grows to <code>--shadow-m</code> and the text stays <code>--foreground</code>. The hero ledger’s lines are 40px tall to make room for them when they wrap.</p>
       <div class="sg-demo"><dl class="ledger ledger--hero"><div><dt>Currently</dt><dd>Senior Product Designer @ <a class="co-pill" href="https://www.angi.com/" target="_blank" rel="noopener"><img src="assets/img/logos/angi.svg" width="20" height="20" alt="">Angi<span class="sr-only"> (opens in a new tab)</span></a></dd></div></dl></div>
 
       <h3>Insight</h3>
-      <aside class="insight"><p class="insight__label">Insight</p><p>A pulled-out research finding, on a <code>--plate</code> background.</p></aside>
+      <aside class="insight"><p class="insight__label">Insight</p><p>A pulled-out research finding, on a <code>--muted</code> background.</p></aside>
 
       <h3>Stats</h3>
       <p class="sg-note">Currently used on the Forms project only. The other three have no metrics yet.</p>
@@ -147,7 +153,7 @@
       <p class="sg-note">Inline SVG icons in <code>currentColor</code>, 24px (<code>.icon</code>). <code>.icon-btn</code> gives an icon a 40px round hit area, muted until hover. Every icon button needs an <code>aria-label</code>.</p>
 
       <h3>Footer</h3>
-      <p class="sg-note">On every page, and the only contact block on the homepage. An <code>--ink</code> surface under the page: the page (<code>main</code>) has <code>--radius-xl</code> bottom corners and sits above the footer, which is pinned to the bottom of the window, so scrolling to the end slides the page off it. Pinning is off when the window is under 640px tall. A label in body text, then the email at a size that spans three quarters of the content width; clicking it copies the address and the hint below says “Copied to clipboard” with a tick to its left (“Tap to copy” on touch screens). © on the left and the Dribbble, LinkedIn, Instagram and GitHub icons on the right, in <code>--muted-on-ink</code>. On phones © and the icons stack. Tabbing into the footer scrolls it into view.</p>
+      <p class="sg-note">On every page, and the only contact block on the homepage. An <code>--foreground</code> surface under the page: the page (<code>main</code>) has <code>--radius-xl</code> bottom corners and sits above the footer, which is pinned to the bottom of the window, so scrolling to the end slides the page off it. Pinning is off when the window is under 640px tall. A label in body text, then the email at a size that spans three quarters of the content width; clicking it copies the address and the hint below says “Copied to clipboard” with a tick to its left (“Tap to copy” on touch screens). © on the left and the Dribbble, LinkedIn, Instagram and GitHub icons on the right, in <code>--muted-foreground-inverse</code>. On phones © and the icons stack. Tabbing into the footer scrolls it into view.</p>
       <div class="sg-demo sg-demo--footer"><div class="footer"><div class="wrap">
       <p class="footer__label">Made it this far? Write to me.</p>
       <button class="footer__email" type="button" data-copy="hello@peterwford.com" aria-describedby="copy-hint-demo">hello@peterwford.com</button>
@@ -226,23 +232,23 @@
       <h2 id="sg6">Radius</h2>
       <p class="sg-note">Six corner sizes. Images, figures, insights and the phone menu use <code>--radius-l</code>; the header, buttons, the copy button and icon buttons are pills. <code>--radius-m</code> and <code>--radius-xl</code> aren’t used yet, so new components have somewhere to go before adding a value. The phone menu button is the one exception: its right-hand corners follow the curve of the header pill.</p>
       <ul class="sg-grid">
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-xs);"></div><p class="sg-swatch__name">Focus rings<span class="sg-swatch__token">--radius-xs · 2px</span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-s);"></div><p class="sg-swatch__name">Skip link and the footer email’s focus ring<span class="sg-swatch__token">--radius-s · 4px</span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-m);"></div><p class="sg-swatch__name">Not used yet<span class="sg-swatch__token">--radius-m · 8px</span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-l);"></div><p class="sg-swatch__name">Images, figures, insights and the phone menu<span class="sg-swatch__token">--radius-l · 16px</span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-xl);"></div><p class="sg-swatch__name">Bottom corners of the page, over the footer<span class="sg-swatch__token">--radius-xl · 24px</span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-pill);"></div><p class="sg-swatch__name">Header, Get in touch, icon buttons and company pills<span class="sg-swatch__token">--radius-pill · fully round</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted); border: 0; border-radius: var(--radius-xs);"></div><p class="sg-swatch__name">Focus rings<span class="sg-swatch__token">--radius-xs · 2px</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted); border: 0; border-radius: var(--radius-s);"></div><p class="sg-swatch__name">Skip link and the footer email’s focus ring<span class="sg-swatch__token">--radius-s · 4px</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted); border: 0; border-radius: var(--radius-m);"></div><p class="sg-swatch__name">Not used yet<span class="sg-swatch__token">--radius-m · 8px</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted); border: 0; border-radius: var(--radius-l);"></div><p class="sg-swatch__name">Images, figures, insights and the phone menu<span class="sg-swatch__token">--radius-l · 16px</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted); border: 0; border-radius: var(--radius-xl);"></div><p class="sg-swatch__name">Bottom corners of the page, over the footer<span class="sg-swatch__token">--radius-xl · 24px</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted); border: 0; border-radius: var(--radius-pill);"></div><p class="sg-swatch__name">Header, Get in touch, icon buttons and company pills<span class="sg-swatch__token">--radius-pill · fully round</span></p></li>
       </ul>
     </section>
 
     <section class="sg-sec" aria-labelledby="sg7">
       <h2 id="sg7">Shadow</h2>
-      <p class="sg-note">Four steps, after Tailwind’s box-shadow scale: <code>--shadow-xs</code>, <code>-s</code>, <code>-m</code> and <code>-l</code> match its <code>xs</code>, <code>sm</code>, <code>md</code> and <code>lg</code>. Only the company pills use them so far, at <code>xs</code> resting and <code>m</code> on hover. <code>-s</code> and <code>-l</code> are there for new components, so pick from this scale before adding a value.</p>
+      <p class="sg-note">Four steps from Tailwind’s box-shadow scale, which shadcn/ui uses too: <code>--shadow-xs</code>, <code>-s</code>, <code>-m</code> and <code>-l</code> match its <code>xs</code>, <code>sm</code>, <code>md</code> and <code>lg</code>. Only the company pills use them so far, at <code>xs</code> resting and <code>m</code> on hover. <code>-s</code> and <code>-l</code> are there for new components, so pick from this scale before adding a value.</p>
       <ul class="sg-grid">
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--paper); border: 0; box-shadow: var(--shadow-xs);"></div><p class="sg-swatch__name">Company pills at rest<span class="sg-swatch__token">--shadow-xs</span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--paper); border: 0; box-shadow: var(--shadow-s);"></div><p class="sg-swatch__name">Not used yet<span class="sg-swatch__token">--shadow-s</span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--paper); border: 0; box-shadow: var(--shadow-m);"></div><p class="sg-swatch__name">Company pills on hover<span class="sg-swatch__token">--shadow-m</span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--paper); border: 0; box-shadow: var(--shadow-l);"></div><p class="sg-swatch__name">Not used yet<span class="sg-swatch__token">--shadow-l</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--background); border: 0; box-shadow: var(--shadow-xs);"></div><p class="sg-swatch__name">Company pills at rest<span class="sg-swatch__token">--shadow-xs</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--background); border: 0; box-shadow: var(--shadow-s);"></div><p class="sg-swatch__name">Not used yet<span class="sg-swatch__token">--shadow-s</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--background); border: 0; box-shadow: var(--shadow-m);"></div><p class="sg-swatch__name">Company pills on hover<span class="sg-swatch__token">--shadow-m</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--background); border: 0; box-shadow: var(--shadow-l);"></div><p class="sg-swatch__name">Not used yet<span class="sg-swatch__token">--shadow-l</span></p></li>
       </ul>
     </section>
     </div>
