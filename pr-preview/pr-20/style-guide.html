@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide · Peter Ford</title>
+  <meta name="description" content="The design tokens and components used across peterwford.com.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://www.peterwford.com/style-guide">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap">
+      <div class="nav__pill">
+        <a class="nav__logo" href="./" aria-label="Pete Ford, home"><svg width="33" height="28" viewBox="0 0 47 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M35.25 8.53293C36.8802 8.53293 38.2029 9.82036 38.2029 11.4072C38.2029 12.994 36.8802 14.2814 35.25 14.2814H14.7644C14.7029 14.2814 14.6721 14.3413 14.6721 14.3713V25.7485L14.7531 25.7488C15.2848 25.751 18.3539 25.7635 21.5411 25.7765L22.0197 25.7784C22.0995 25.7788 22.1794 25.7791 22.2591 25.7794L22.7371 25.7814C25.757 25.7937 28.6106 25.8053 29.2234 25.8079L29.3257 25.8083C29.3386 25.8084 29.3449 25.8084 29.3442 25.8084V31.3174C29.3442 31.3473 29.3135 31.4072 29.252 31.4072H14.6721V34.2814C14.6721 37.4252 12.0576 40 8.79712 40V8.68264C8.79712 8.59281 8.85864 8.53293 8.95092 8.53293H35.25ZM35.25 0C41.7402 0 47 5.11976 47 11.4371L46.9984 11.6282C46.8936 17.8574 41.6746 22.8743 35.25 22.8743H17.7173C17.6865 22.8743 17.625 22.8443 17.625 22.7844V17.2754C17.625 17.2455 17.6558 17.1856 17.7173 17.1856H35.25C38.4797 17.1856 41.125 14.6108 41.125 11.4671C41.125 8.32335 38.5105 5.7485 35.25 5.7485H5.96728C5.90576 5.7485 5.875 5.77844 5.875 5.83832V31.4671C2.64529 31.4671 0 28.9222 0 25.7485V1.0479C0 0.479042 0.492147 0 1.07657 0H35.25Z"/></svg></a>
+        <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span class="nav__bars" aria-hidden="true"></span></button>
+        <nav class="nav__menu" id="nav-menu" aria-label="Main">
+          <ul class="nav__links">
+            <li><a href="./#projects">Projects</a></li>
+            <li><a href="about">About</a></li>
+          </ul>
+          <ul class="nav__social">
+            <li><a href="mailto:hello@peterwford.com">Email</a></li>
+            <li><a href="https://www.linkedin.com/in/peterwford/">LinkedIn</a></li>
+            <li><a href="https://dribbble.com/pete_ford27">Dribbble</a></li>
+            <li><a href="https://www.instagram.com/petewford/">Instagram</a></li>
+            <li><a href="https://github.com/petewford">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+      <a class="cta" href="mailto:hello@peterwford.com">Get in touch</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="sg">
+    <header class="article__head">
+      <p class="eyebrow mono">Internal reference</p>
+      <h1>Style guide</h1>
+      <dl class="ledger">
+        <div><dt>Purpose</dt><dd>Every token and component on one page</dd></div>
+        <div><dt>Source</dt><dd>styles.css, tokens in <span class="sg-inline-token">:root</span></dd></div>
+        <div><dt>Live values</dt><dd>Sizes and colours below are measured from the page, so they always match what the site really renders.</dd></div>
+      </dl>
+    </header>
+
+    <section class="sg-sec" aria-labelledby="sg1">
+      <h2 id="sg1">Colour</h2>
+      <p class="sg-note">Six tokens carry the whole palette, defined once in <code>:root</code>. The site is light only — there is no dark mode, so these are the values every visitor sees.</p>
+      <ul class="sg-grid">
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--paper);"></div><p class="sg-swatch__name">Page background<span class="sg-swatch__token">--paper · <span data-token="--paper">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--ink);"></div><p class="sg-swatch__name">Primary text<span class="sg-swatch__token">--ink · <span data-token="--ink">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted);"></div><p class="sg-swatch__name">Secondary text<span class="sg-swatch__token">--muted · <span data-token="--muted">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--rule);"></div><p class="sg-swatch__name">Hairlines and borders<span class="sg-swatch__token">--rule · <span data-token="--rule">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--accent);"></div><p class="sg-swatch__name">Links and numbers<span class="sg-swatch__token">--accent · <span data-token="--accent">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate);"></div><p class="sg-swatch__name">Image backgrounds, insights, header pill and menu<span class="sg-swatch__token">--plate · <span data-token="--plate">…</span></span></p></li></ul>
+    </section>
+
+    <section class="sg-sec" aria-labelledby="sg2">
+      <h2 id="sg2">Typefaces</h2>
+      <div class="sg-spec">
+        <p class="sg-spec__meta"><b>--display</b>Inter · <span class="sg-inline-token">--display-weight</span> 700</p>
+        <div class="sg-spec__demo" style="font-family: var(--display); font-weight: var(--display-weight); font-size: var(--step-2); line-height: 1.3; letter-spacing: var(--tracking-snug);">Headlines, section titles and <em>italic accents</em></div>
+      </div>
+      <div class="sg-spec">
+        <p class="sg-spec__meta"><b>--body</b>Inter · 400</p>
+        <div class="sg-spec__demo" style="font-family: var(--body); font-size: var(--step-0);">Body copy, navigation, captions and buttons</div>
+      </div>
+      <div class="sg-spec">
+        <p class="sg-spec__meta"><b>--mono</b>Geist Mono · uppercase</p>
+        <div class="sg-spec__demo mono">Eyebrows and small labels</div>
+      </div>
+      <p class="sg-note" style="margin-top: var(--space-xl);">Display and body are both Inter; headings differ by weight and tracking. <code>--tracking-tight</code> (-0.035em) goes on <code>--step-3</code> headlines and the stats, <code>--tracking-snug</code> (-0.02em) on <code>--step-2</code>. Mono labels are uppercase with <code>--tracking-caps</code> (0.06em); token names in this guide stay as written, since they are code.</p>
+    </section>
+
+    <section class="sg-sec" aria-labelledby="sg3">
+      <h2 id="sg3">Type scale</h2>
+      <p class="sg-note">Six <code>--step</code> tokens, smallest to largest. Every font size in styles.css now resolves to one of these — the only exception is <code>.stat__n</code>, a one-off display size for the big results numbers.</p>
+
+      <div class="sg-spec">
+        <p class="sg-spec__meta"><b>--step-3</b>clamp(2rem, 4.2vw, 3rem) · <span class="sg-px">…</span><br>.hero h1, .article__head h1, .contact h2</p>
+        <div class="sg-spec__demo"><span style="font-size: var(--step-3); font-family: var(--display); font-weight: var(--display-weight); line-height: 1.1; letter-spacing: var(--tracking-tight);">Product designer who builds</span></div>
+      </div>
+      <div class="sg-spec">
+        <p class="sg-spec__meta"><b>--step-2</b>1.5rem · <span class="sg-px">…</span><br>.article &gt; h2, .xp-head, .email</p>
+        <div class="sg-spec__demo"><span style="font-size: var(--step-2); font-family: var(--display); font-weight: var(--display-weight); line-height: 1.3; letter-spacing: var(--tracking-snug);">Product designer who builds</span></div>
+      </div>
+      <div class="sg-spec">
+        <p class="sg-spec__meta"><b>--step-1</b>1.125rem · <span class="sg-px">…</span><br>article text and lists, .next h2, .lede</p>
+        <div class="sg-spec__demo"><span style="font-size: var(--step-1); line-height: 1.65;">Product designer who builds</span></div>
+      </div>
+      <div class="sg-spec">
+        <p class="sg-spec__meta"><b>--step-0</b>1rem · <span class="sg-px">…</span><br>body, nav, .cta, .ledger--hero, .insight</p>
+        <div class="sg-spec__demo"><span style="font-size: var(--step-0);">Product designer who builds</span></div>
+      </div>
+      <div class="sg-spec">
+        <p class="sg-spec__meta"><b>--step--1</b>0.875rem · <span class="sg-px">…</span><br>ledgers, captions, footer, .btn, .next__label</p>
+        <div class="sg-spec__demo"><span style="font-size: var(--step--1);">Product designer who builds</span></div>
+      </div>
+      <div class="sg-spec">
+        <p class="sg-spec__meta"><b>--step--2</b>0.75rem · <span class="sg-px">…</span><br>eyebrows, small labels, the Copied tip</p>
+        <div class="sg-spec__demo"><span style="font-size: var(--step--2); font-family: var(--mono);">Product designer who builds</span></div>
+      </div>
+    </section>
+
+    <section class="sg-sec" aria-labelledby="sg4">
+      <h2 id="sg4">Components</h2>
+      <h3>Header</h3>
+      <p class="sg-note">At the top of every page, this one included. The logo and links share a <code>--plate</code> pill, with the <code>.cta</code> on the right. Up to 760px the links move into a menu opened by the button beside the logo, with the social links below them. The header floats over the page, fading out as you scroll down and back in as you scroll up. <code>--nav-top</code> is the gap above it (16px on phones, 32px from 761px), and <code>--nav-h</code> keeps anchors clear of it.</p>
+      <div class="sg-demo"><a class="cta" href="mailto:hello@peterwford.com">Get in touch</a></div>
+
+      <h3>Section head</h3>
+      <div class="sg-demo"><div class="section__head"><h2>About</h2><span class="mono">Amsterdam, NL</span></div></div>
+
+      <h3>Ledger</h3>
+      <div class="sg-demo"><dl class="ledger"><div><dt>Role</dt><dd>Sole product designer</dd></div><div><dt>Timeline</dt><dd>2022 – 2024</dd></div><div><dt>Disciplines</dt><dd>Research, UX, UI, prototyping</dd></div></dl></div>
+
+      <h3>Experience table</h3>
+      <p class="sg-note">Used on <code>/about</code>: the heading and span of years sit on the left, the table on the right (stacked below 1100px). A real table: company as the row header with its logo (decorative, <code>alt=""</code>, files in <code>assets/img/logos/</code>), years right-aligned in tabular figures, column headers kept for screen readers only. A company with several roles gets one row header with <code>rowspan</code>. On phones each role drops under its company.</p>
+      <div class="sg-demo"><table class="xp"><thead class="sr-only"><tr><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Years</th></tr></thead><tbody><tr><th scope="row"><img class="xp__logo" src="assets/img/logos/angi.svg" alt="" width="20" height="20">Angi</th><td>Senior Product Designer</td><td>2025–Present</td></tr><tr class="xp__first"><th scope="row" rowspan="2"><img class="xp__logo" src="assets/img/logos/asos.svg" alt="" width="20" height="20">ASOS</th><td>Junior UX/UI Designer</td><td>2018–2019</td></tr><tr class="xp__more"><td>UX/UI Designer, Intern</td><td>2017</td></tr></tbody></table></div>
+
+      <h3>Insight</h3>
+      <aside class="insight"><p class="insight__label">Insight</p><p>A pulled-out research finding, on a <code>--plate</code> background.</p></aside>
+
+      <h3>Stats</h3>
+      <p class="sg-note">Currently used on the Forms project only. The other three have no metrics yet.</p>
+      <div class="sg-demo"><div class="stats"><div class="stat"><span class="stat__n">8.4%</span><span class="stat__l">Increase in event requests in the A/B test</span></div><div class="stat"><span class="stat__n">94</span><span class="stat__l">Services the new flow rolled out to</span></div></div></div>
+
+      <h3>Buttons and links</h3>
+      <div class="sg-demo">
+        <div class="contact__row">
+          <button class="btn" type="button">Copy email</button>
+          <a class="doclink" href="#sg4">A document link</a>
+        </div>
+      </div>
+
+      <h3>Icon buttons</h3>
+      <p class="sg-note">Inline SVG icons in <code>currentColor</code>: <code>.icon</code> is 24px, <code>.icon--s</code> 20px. <code>.icon-btn</code> gives an icon a 40px round hit area, muted until hover. Every icon button needs an <code>aria-label</code>. A <code>.copy</code> wrapper around a button with <code>data-copy</code> copies that text, swaps the icon for a tick and shows a “Copied” tip for a moment.</p>
+
+      <h3>Footer</h3>
+      <p class="sg-note">On every page. The © line sits on the left; the email with its copy button and the Dribbble, LinkedIn, Instagram and GitHub icons sit on the right. No rule above it. On phones the three stack: ©, email, icons. The icon row is pulled 8px outwards so the glyphs line up with the text edge.</p>
+      <div class="sg-demo"><div class="footer" style="margin: 0;"><div class="wrap" style="padding: 0;">
+      <p class="footer__legal">© 2026 — Peter Ford. All Rights Reserved.</p>
+      <div class="footer__email">
+        <a href="mailto:hello@peterwford.com"><svg class="icon icon--s" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>hello@peterwford.com</a>
+        <span class="copy">
+          <button class="icon-btn copy__btn" type="button" data-copy="hello@peterwford.com" aria-label="Copy email address">
+            <svg class="icon icon--s copy__idle" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+            <svg class="icon icon--s copy__done" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </button>
+          <span class="copy__tip" role="status"></span>
+        </span>
+      </div>
+      <ul class="footer__social">
+        <li><a class="icon-btn" href="https://dribbble.com/pete_ford27" aria-label="Dribbble"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 3C7.03145 3 3 7.03145 3 12C3 16.9686 7.03145 21 12 21C16.9588 21 21 16.9686 21 12C21 7.03145 16.9588 3 12 3ZM17.9447 7.14859C19.0184 8.45662 19.6627 10.1258 19.6822 11.9317C19.4284 11.8829 16.8904 11.3655 14.333 11.6876C14.2744 11.5607 14.2256 11.4241 14.167 11.2874C14.0108 10.9165 13.8352 10.5358 13.6594 10.1746C16.4902 9.0228 17.7787 7.36334 17.9447 7.14859ZM12 4.32755C13.9523 4.32755 15.7386 5.05966 17.0955 6.26031C16.9588 6.45553 15.7972 8.00759 13.064 9.03253C11.8048 6.71909 10.4089 4.82538 10.1942 4.53254C10.77 4.39588 11.3753 4.32755 12 4.32755ZM8.72996 5.04989C8.93494 5.32321 10.3015 7.22668 11.5803 9.49131C7.98807 10.448 4.81562 10.4284 4.47397 10.4284C4.9718 8.04664 6.58243 6.06507 8.72996 5.04989ZM4.30803 12.0098C4.30803 11.9317 4.30803 11.8536 4.30803 11.7755C4.63991 11.7852 8.36876 11.8341 12.205 10.6822C12.4295 11.1117 12.6345 11.551 12.8297 11.9902C12.7321 12.0195 12.6247 12.0488 12.5271 12.0781C8.56399 13.3568 6.45553 16.8514 6.27983 17.1442C5.05965 15.7874 4.30803 13.9816 4.30803 12.0098ZM12 19.692C10.2234 19.692 8.58352 19.0868 7.28525 18.0716C7.42191 17.7885 8.98371 14.782 13.3178 13.269C13.3373 13.2592 13.3471 13.2592 13.3666 13.2495C14.4501 16.051 14.8894 18.4034 15.0065 19.077C14.0792 19.4772 13.064 19.692 12 19.692ZM16.2852 18.3742C16.2072 17.9056 15.7972 15.6605 14.7917 12.898C17.2028 12.5173 19.3113 13.1421 19.5749 13.23C19.243 15.3677 18.013 17.2126 16.2852 18.3742Z"/></svg></a></li>
+        <li><a class="icon-btn" href="https://www.linkedin.com/in/peterwford/" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 3H19C20.1046 3 21 3.89543 21 5V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3ZM8 18C8.27614 18 8.5 17.7761 8.5 17.5V10.5C8.5 10.2239 8.27614 10 8 10H6.5C6.22386 10 6 10.2239 6 10.5V17.5C6 17.7761 6.22386 18 6.5 18H8ZM7.25 9C6.42157 9 5.75 8.32843 5.75 7.5C5.75 6.67157 6.42157 6 7.25 6C8.07843 6 8.75 6.67157 8.75 7.5C8.75 8.32843 8.07843 9 7.25 9ZM17.5 18C17.7761 18 18 17.7761 18 17.5V12.9C18.0325 11.3108 16.8576 9.95452 15.28 9.76C14.177 9.65925 13.1083 10.1744 12.5 11.1V10.5C12.5 10.2239 12.2761 10 12 10H10.5C10.2239 10 10 10.2239 10 10.5V17.5C10 17.7761 10.2239 18 10.5 18H12C12.2761 18 12.5 17.7761 12.5 17.5V13.75C12.5 12.9216 13.1716 12.25 14 12.25C14.8284 12.25 15.5 12.9216 15.5 13.75V17.5C15.5 17.7761 15.7239 18 16 18H17.5Z"/></svg></a></li>
+        <li><a class="icon-btn" href="https://www.instagram.com/petewford/" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M16 3H8C5.23858 3 3 5.23858 3 8V16C3 18.7614 5.23858 21 8 21H16C18.7614 21 21 18.7614 21 16V8C21 5.23858 18.7614 3 16 3ZM19.25 16C19.2445 17.7926 17.7926 19.2445 16 19.25H8C6.20735 19.2445 4.75549 17.7926 4.75 16V8C4.75549 6.20735 6.20735 4.75549 8 4.75H16C17.7926 4.75549 19.2445 6.20735 19.25 8V16ZM16.75 8.25C17.3023 8.25 17.75 7.80228 17.75 7.25C17.75 6.69772 17.3023 6.25 16.75 6.25C16.1977 6.25 15.75 6.69772 15.75 7.25C15.75 7.80228 16.1977 8.25 16.75 8.25ZM12 7.5C9.51472 7.5 7.5 9.51472 7.5 12C7.5 14.4853 9.51472 16.5 12 16.5C14.4853 16.5 16.5 14.4853 16.5 12C16.5027 10.8057 16.0294 9.65957 15.1849 8.81508C14.3404 7.97059 13.1943 7.49734 12 7.5ZM9.25 12C9.25 13.5188 10.4812 14.75 12 14.75C13.5188 14.75 14.75 13.5188 14.75 12C14.75 10.4812 13.5188 9.25 12 9.25C10.4812 9.25 9.25 10.4812 9.25 12Z"/></svg></a></li>
+        <li><a class="icon-btn" href="https://github.com/petewford" aria-label="GitHub"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" transform="translate(3 3) scale(1.125)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></li>
+      </ul>
+      </div></div></div>
+
+      <h3>Project plate</h3>
+      <p class="sg-note">One card in the homepage projects grid: two columns wide, one on phones. In two columns the right-hand cards sit a quarter of a card lower (<code>--work-offset</code>) for a staggered layout. The title is the project page’s heading at <code>--step-1</code> (18px), and the line below reads “Company · Disciplines” at <code>--step-0</code> (16px), the same sizes and spacing as the next project block. Website builds open in a new tab; screen readers hear “(opens in a new tab)”.</p>
+      <div class="sg-demo">
+        <a class="plate" href="#sg4" style="max-width: 31rem;">
+          <div class="plate__img"><img src="assets/img/home/forms.webp" srcset="assets/img/home/forms-1000.webp 1000w, assets/img/home/forms.webp 2000w" sizes="31rem" width="2000" height="1333" alt="" loading="lazy" decoding="async"></div>
+          <div class="plate__cap"><span class="plate__title">Simplifying form flows to drive organiser service requests</span><span class="plate__meta">Add to Event · Research, UX, UI</span></div>
+        </a>
+      </div>
+
+      <h3>Next project</h3>
+      <p class="sg-note">At the end of every project page. The whole block is one link, so the image is decorative (<code>alt=""</code>). On phones the text drops below the image.</p>
+      <div class="sg-demo"><div class="next" style="padding: 0;"><a class="plate" href="#sg4">
+        <div class="plate__img"><img src="assets/img/home/refer-a-friend.webp" srcset="assets/img/home/refer-a-friend-1000.webp 1000w, assets/img/home/refer-a-friend.webp 2000w" sizes="(min-width: 65rem) 29rem, (min-width: 761px) 46vw, 100vw" width="2000" height="1333" alt="" loading="lazy" decoding="async"></div>
+        <div class="next__text"><p class="next__label">Next project</p><h2>Refer a Friend</h2><p>A referral programme to boost customer acquisition in the US</p></div>
+      </a></div></div>
+
+      <h3>Figures</h3>
+      <p class="sg-note">Three widths on project pages: <code>.fig--text</code> (640px) for charts, simple illustrations and lone phone screens, a plain <code>.fig</code> (960px) for most images, and <code>.fig--full</code> (1232px) for the hero and detailed screens. <code>.fig--2</code> and <code>.fig--4</code> sit side by side; on phones, two stack and four become two by two. <code>.fig--video</code> and <code>.fig--tall</code> (a lone phone screen) are capped to the window height and centred on a plate. Add <code>.fig--black</code> when the media has a black background, so the plate matches it. Add <code>.fig--screens</code> to grids of phone screens that already have rounded, transparent corners: the cells drop the plate and the <code>--radius-l</code> clip, so the screens keep their own corners.</p>
+      <figure class="fig fig--2"><div class="fig__grid"><div class="fig__cell"><img src="assets/img/home/organiser-dashboard-1000.webp" width="1000" height="750" alt="" loading="lazy" decoding="async"></div><div class="fig__cell"><img src="assets/img/home/refer-a-friend-1000.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"></div></div><figcaption>A two-up figure with its caption</figcaption></figure>
+    </section>
+
+    <section class="sg-sec" aria-labelledby="sg5">
+      <h2 id="sg5">Spacing</h2>
+      <p class="sg-note">A fixed scale for component spacing, and a fluid one for the gaps between sections. Every padding, margin and gap in styles.css resolves to one of these.</p>
+      <h3>Fixed</h3>
+      <div class="sg-space">
+        <span>0.125rem · 2px</span><div class="sg-bar" style="width: var(--space-4xs);"></div>
+        <span>0.25rem · 4px</span><div class="sg-bar" style="width: var(--space-3xs);"></div>
+        <span>0.375rem · 6px</span><div class="sg-bar" style="width: var(--space-2xs);"></div>
+        <span>0.5rem · 8px</span><div class="sg-bar" style="width: var(--space-xs);"></div>
+        <span>0.75rem · 12px</span><div class="sg-bar" style="width: var(--space-s);"></div>
+        <span>1rem · 16px</span><div class="sg-bar" style="width: var(--space-m);"></div>
+        <span>1.25rem · 20px</span><div class="sg-bar" style="width: var(--space-l);"></div>
+        <span>1.5rem · 24px</span><div class="sg-bar" style="width: var(--space-xl);"></div>
+        <span>2rem · 32px</span><div class="sg-bar" style="width: var(--space-2xl);"></div>
+        <span>2.5rem · 40px</span><div class="sg-bar" style="width: var(--space-3xl);"></div>
+        <span>3rem · 48px</span><div class="sg-bar" style="width: var(--space-4xl);"></div>
+        <span>4rem · 64px</span><div class="sg-bar" style="width: var(--space-5xl);"></div>
+      </div>
+
+      <h3>Fluid</h3>
+      <p class="sg-note">These scale with the viewport, so the bars below change width as you resize this page.</p>
+      <div class="sg-space">
+        <span>section-xs</span><div class="sg-bar" style="width: var(--space-section-xs);" title="16 → 32px"></div>
+        <span>section-s</span><div class="sg-bar" style="width: var(--space-section-s);" title="32 → 48px"></div>
+        <span>section-m</span><div class="sg-bar" style="width: var(--space-section-m);" title="40 → 56px"></div>
+        <span>section-l</span><div class="sg-bar" style="width: var(--space-section-l);" title="40 → 72px"></div>
+        <span>section-xl</span><div class="sg-bar" style="width: var(--space-section-xl);" title="56 → 96px"></div>
+        <span>hero-gap</span><div class="sg-bar" style="width: var(--space-hero-gap);" title="48 → 128px"></div>
+      </div>
+
+      <h3>Layout</h3>
+      <p class="sg-note"><code>--wrap</code> is the content width: 77rem, 1232px. <code>.wrap</code> adds <code>--gutter</code> (20–40px) on each side, so content reaches its full width on screens 1312px and wider. Project pages are one centred article: text, lists and insights sit on <code>--measure</code> (640px, about 75 characters per line), and the next project on <code>--measure-wide</code> (960px). Figures use either of those or the full <code>--wrap</code>, which the title and hero image always fill.</p>
+      <div class="sg-space">
+        <span>--measure</span><div class="sg-bar" style="width: var(--measure);"></div>
+        <span>--measure-wide</span><div class="sg-bar" style="width: var(--measure-wide);"></div>
+      </div>
+    </section>
+
+    <section class="sg-sec" aria-labelledby="sg6">
+      <h2 id="sg6">Radius</h2>
+      <p class="sg-note">Six corner sizes. Images, figures, insights and the phone menu use <code>--radius-l</code>; the header, buttons, the copy button and icon buttons are pills. <code>--radius-m</code> and <code>--radius-xl</code> aren’t used yet, so new components have somewhere to go before adding a value. The phone menu button is the one exception: its right-hand corners follow the curve of the header pill.</p>
+      <ul class="sg-grid">
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-xs);"></div><p class="sg-swatch__name">Focus rings<span class="sg-swatch__token">--radius-xs · 2px</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-s);"></div><p class="sg-swatch__name">Skip link and the Copied tip<span class="sg-swatch__token">--radius-s · 4px</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-m);"></div><p class="sg-swatch__name">Not used yet<span class="sg-swatch__token">--radius-m · 8px</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-l);"></div><p class="sg-swatch__name">Images, figures, insights and the phone menu<span class="sg-swatch__token">--radius-l · 16px</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-xl);"></div><p class="sg-swatch__name">Not used yet<span class="sg-swatch__token">--radius-xl · 24px</span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--plate); border: 0; border-radius: var(--radius-pill);"></div><p class="sg-swatch__name">Header, Get in touch, buttons and icon buttons<span class="sg-swatch__token">--radius-pill · fully round</span></p></li>
+      </ul>
+    </section>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <p class="footer__legal">© 2026 — Peter Ford. All Rights Reserved.</p>
+      <div class="footer__email">
+        <a href="mailto:hello@peterwford.com"><svg class="icon icon--s" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>hello@peterwford.com</a>
+        <span class="copy">
+          <button class="icon-btn copy__btn" type="button" data-copy="hello@peterwford.com" aria-label="Copy email address">
+            <svg class="icon icon--s copy__idle" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+            <svg class="icon icon--s copy__done" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </button>
+          <span class="copy__tip" role="status"></span>
+        </span>
+      </div>
+      <ul class="footer__social">
+        <li><a class="icon-btn" href="https://dribbble.com/pete_ford27" aria-label="Dribbble"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 3C7.03145 3 3 7.03145 3 12C3 16.9686 7.03145 21 12 21C16.9588 21 21 16.9686 21 12C21 7.03145 16.9588 3 12 3ZM17.9447 7.14859C19.0184 8.45662 19.6627 10.1258 19.6822 11.9317C19.4284 11.8829 16.8904 11.3655 14.333 11.6876C14.2744 11.5607 14.2256 11.4241 14.167 11.2874C14.0108 10.9165 13.8352 10.5358 13.6594 10.1746C16.4902 9.0228 17.7787 7.36334 17.9447 7.14859ZM12 4.32755C13.9523 4.32755 15.7386 5.05966 17.0955 6.26031C16.9588 6.45553 15.7972 8.00759 13.064 9.03253C11.8048 6.71909 10.4089 4.82538 10.1942 4.53254C10.77 4.39588 11.3753 4.32755 12 4.32755ZM8.72996 5.04989C8.93494 5.32321 10.3015 7.22668 11.5803 9.49131C7.98807 10.448 4.81562 10.4284 4.47397 10.4284C4.9718 8.04664 6.58243 6.06507 8.72996 5.04989ZM4.30803 12.0098C4.30803 11.9317 4.30803 11.8536 4.30803 11.7755C4.63991 11.7852 8.36876 11.8341 12.205 10.6822C12.4295 11.1117 12.6345 11.551 12.8297 11.9902C12.7321 12.0195 12.6247 12.0488 12.5271 12.0781C8.56399 13.3568 6.45553 16.8514 6.27983 17.1442C5.05965 15.7874 4.30803 13.9816 4.30803 12.0098ZM12 19.692C10.2234 19.692 8.58352 19.0868 7.28525 18.0716C7.42191 17.7885 8.98371 14.782 13.3178 13.269C13.3373 13.2592 13.3471 13.2592 13.3666 13.2495C14.4501 16.051 14.8894 18.4034 15.0065 19.077C14.0792 19.4772 13.064 19.692 12 19.692ZM16.2852 18.3742C16.2072 17.9056 15.7972 15.6605 14.7917 12.898C17.2028 12.5173 19.3113 13.1421 19.5749 13.23C19.243 15.3677 18.013 17.2126 16.2852 18.3742Z"/></svg></a></li>
+        <li><a class="icon-btn" href="https://www.linkedin.com/in/peterwford/" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 3H19C20.1046 3 21 3.89543 21 5V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3ZM8 18C8.27614 18 8.5 17.7761 8.5 17.5V10.5C8.5 10.2239 8.27614 10 8 10H6.5C6.22386 10 6 10.2239 6 10.5V17.5C6 17.7761 6.22386 18 6.5 18H8ZM7.25 9C6.42157 9 5.75 8.32843 5.75 7.5C5.75 6.67157 6.42157 6 7.25 6C8.07843 6 8.75 6.67157 8.75 7.5C8.75 8.32843 8.07843 9 7.25 9ZM17.5 18C17.7761 18 18 17.7761 18 17.5V12.9C18.0325 11.3108 16.8576 9.95452 15.28 9.76C14.177 9.65925 13.1083 10.1744 12.5 11.1V10.5C12.5 10.2239 12.2761 10 12 10H10.5C10.2239 10 10 10.2239 10 10.5V17.5C10 17.7761 10.2239 18 10.5 18H12C12.2761 18 12.5 17.7761 12.5 17.5V13.75C12.5 12.9216 13.1716 12.25 14 12.25C14.8284 12.25 15.5 12.9216 15.5 13.75V17.5C15.5 17.7761 15.7239 18 16 18H17.5Z"/></svg></a></li>
+        <li><a class="icon-btn" href="https://www.instagram.com/petewford/" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M16 3H8C5.23858 3 3 5.23858 3 8V16C3 18.7614 5.23858 21 8 21H16C18.7614 21 21 18.7614 21 16V8C21 5.23858 18.7614 3 16 3ZM19.25 16C19.2445 17.7926 17.7926 19.2445 16 19.25H8C6.20735 19.2445 4.75549 17.7926 4.75 16V8C4.75549 6.20735 6.20735 4.75549 8 4.75H16C17.7926 4.75549 19.2445 6.20735 19.25 8V16ZM16.75 8.25C17.3023 8.25 17.75 7.80228 17.75 7.25C17.75 6.69772 17.3023 6.25 16.75 6.25C16.1977 6.25 15.75 6.69772 15.75 7.25C15.75 7.80228 16.1977 8.25 16.75 8.25ZM12 7.5C9.51472 7.5 7.5 9.51472 7.5 12C7.5 14.4853 9.51472 16.5 12 16.5C14.4853 16.5 16.5 14.4853 16.5 12C16.5027 10.8057 16.0294 9.65957 15.1849 8.81508C14.3404 7.97059 13.1943 7.49734 12 7.5ZM9.25 12C9.25 13.5188 10.4812 14.75 12 14.75C13.5188 14.75 14.75 13.5188 14.75 12C14.75 10.4812 13.5188 9.25 12 9.25C10.4812 9.25 9.25 10.4812 9.25 12Z"/></svg></a></li>
+        <li><a class="icon-btn" href="https://github.com/petewford" aria-label="GitHub"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" transform="translate(3 3) scale(1.125)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+  <script>
+  // Living values: measure what the page actually renders, so nothing goes stale.
+  // Re-runs on theme change, so the colours below always match what you see.
+  (function () {
+    var root = document.documentElement;
+
+    function sync() {
+      var cs = getComputedStyle(root);
+      document.querySelectorAll("[data-token]").forEach(function (el) {
+        var v = cs.getPropertyValue(el.dataset.token).trim();
+        if (v) el.textContent = v;
+      });
+      document.querySelectorAll(".sg-spec__demo").forEach(function (demo) {
+        var row = demo.closest(".sg-spec");
+        var slot = row && row.querySelector(".sg-px");
+        if (!slot) return;
+        var px = parseFloat(getComputedStyle(demo.firstElementChild || demo).fontSize);
+        slot.textContent = Math.round(px * 10) / 10 + "px";
+      });
+    }
+
+    sync();
+    // Re-measure once webfonts land, in case metrics shift the clamp() sizes.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+  })();
+  </script>
+</body>
+</html>
