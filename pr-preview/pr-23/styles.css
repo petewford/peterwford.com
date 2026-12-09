@@ -332,12 +332,13 @@ body > main { position: relative; z-index: 1; min-height: calc(100svh - var(--na
 .footer .wrap { container-type: inline-size; padding-bottom: var(--space-xl); }
 .footer :focus-visible { outline-color: var(--paper); }
 .footer__label, .footer__hint { color: var(--muted-on-ink); }
-.footer__label { margin: 0 0 var(--space-m); }
-/* The email fills the content width: 100cqi divided by how many ems wide
-   the address is. A one-off size, like .stat__n, outside the type scale. */
+.footer__label { margin: 0 0 var(--space-xs); }
+/* The email spans three quarters of the content width: 75cqi divided by
+   how many ems wide the address is (about 10). A one-off size, like
+   .stat__n, outside the type scale. */
 .footer__email {
   display: block; padding: 0; border: 0; background: none; color: inherit; cursor: copy;
-  font: var(--display-weight) calc(100cqi / 10.1)/1.1 var(--display); letter-spacing: var(--tracking-tight);
+  font: var(--display-weight) calc(75cqi / 10)/1.1 var(--display); letter-spacing: var(--tracking-tight);
   white-space: nowrap; transform-origin: left center; transition: transform .15s ease-out;
 }
 .footer__email:active { transform: scale(.98); }
