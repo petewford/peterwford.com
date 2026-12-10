@@ -1,0 +1,550 @@
+/* Layout idea: one left-aligned editorial column; a sentence-as-headline,
+   a Currently/Previously ledger, then work as large stacked plates with
+   quiet mono captions underneath. */
+:root {
+  /* Colour: shadcn/ui's Zinc theme (preset beqC8EeQ), with shadcn's names
+     and values, so a new preset's :root can be pasted over these. Only the
+     tokens the site uses are here; card, popover, secondary, accent,
+     destructive, input, chart and sidebar are left out until something
+     needs them. */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.141 0.005 285.823);
+  --primary: oklch(0.21 0.006 285.885);
+  --primary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.552 0.016 285.938);
+  --border: oklch(0.92 0.004 286.32);
+  /* No --ring: Zinc's is 2.6:1 on white, below the 3:1 a focus ring needs,
+     so focus rings use --foreground instead. */
+
+  /* Site tokens with no shadcn equivalent. */
+  --scrim: rgb(0 0 0 / .18);
+  /* Secondary text on a --muted surface (the header pill and phone menu),
+     where --muted-foreground is 4.4:1, under the 4.5:1 body text needs.
+     A tenth of --foreground mixed in makes it 5.2:1, and it still follows
+     the palette if a new preset is pasted in. */
+  --muted-foreground-on-muted: color-mix(in oklch, var(--muted-foreground) 90%, var(--foreground));
+  /* Secondary text on the --foreground footer, where --muted-foreground is
+     too dark. The value is Zinc's dark-theme --muted-foreground: 7.6:1
+     against --foreground. */
+  --muted-foreground-inverse: oklch(0.705 0.015 286.067);
+
+  /* Type: Inter for body text and Inter Display for headings, set as on
+     margin-portfolio.framer.website, with Geist Mono for small labels.
+     Inter Display is Inter's optical-size axis at 32, so both come from the
+     one Google Fonts family: every heading rule sets
+     --font-heading-variation alongside --font-heading. */
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-sans-variation: "opsz" 14;
+  --font-heading-variation: "opsz" 32;
+
+  --font-heading-weight: 500;
+  --tracking-tight: -.035em;
+  --tracking-snug: -.02em;
+  --tracking-caps: .06em;
+
+  --step--2: 0.75rem;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.5rem;
+  /* --step-3 isn't used since the page headlines moved to --step-4: it's
+     there for new components, so pick from this scale before adding one. */
+  --step-3: clamp(2rem, 4.2vw, 3rem);
+  /* Page headlines (homepage, About, project pages and 404): 36px on
+     phones, growing to 72px from about 1310px wide. */
+  --step-4: clamp(2.25rem, 5.5vw, 4.5rem);
+
+  --space-4xs: 0.125rem;
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.375rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.25rem;
+  --space-xl: 1.5rem;
+  --space-2xl: 2rem;
+  --space-3xl: 2.5rem;
+  --space-4xl: 3rem;
+  --space-5xl: 4rem;
+
+  --space-section-xs: clamp(1rem, 3vw, 2rem);
+  --space-section-s: clamp(2rem, 4vw, 3rem);
+  --space-section-m: clamp(2.5rem, 5vw, 3.5rem);
+  --space-section-l: clamp(2.5rem, 6vw, 4.5rem);
+  --space-section-xl: clamp(3.5rem, 8vw, 6rem);
+  --space-hero-gap: clamp(3rem, 9vw, 8rem);
+
+  /* Corner radius. m isn't used yet: it's there for new components, so
+     pick from this scale before adding a value. */
+  --radius-xs: 0.125rem;
+  --radius-s: 0.25rem;
+  --radius-m: 0.5rem;
+  --radius-l: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 999px;
+
+  /* Shadows: Tailwind's box-shadow scale (xs, sm, md, lg), which shadcn/ui
+     uses too, so they already match the preset. Only xs and m are used so
+     far, by the company pills. */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / .05);
+  --shadow-s: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);
+  --shadow-m: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
+  --shadow-l: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+
+  --work-offset: 25%;
+
+  /* Project articles: text sits at 640px. Images are 640px, 960px or the
+     full --wrap (1232px). */
+  --measure: 40rem;
+  --measure-wide: 60rem;
+
+  /* Content width. 77rem = 1232px: a 1280px container less 24px either
+     side, on the 8px grid. Gutters sit outside it. */
+  --wrap: 77rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  /* Gap above the floating header, and the space it takes up in all:
+     that gap, the 3rem pill and 1rem below. */
+  --nav-top: 1rem;
+  --nav-h: calc(var(--nav-top) + 4rem);
+  color-scheme: light;
+}
+
+@media (min-width: 761px) {
+  :root { --nav-top: 2rem; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + var(--space-xs)); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font: 400 var(--step-0)/1.6 var(--font-sans);
+  font-variation-settings: var(--font-sans-variation);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration-color: var(--border); text-underline-offset: .2em; transition: color .15s, text-decoration-color .15s; }
+a:hover { color: var(--foreground); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; border-radius: var(--radius-xs); }
+img { max-width: 100%; display: block; }
+
+.wrap { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* Nav: a pill with the logo and links on the left, the CTA on the right.
+   The bar itself is transparent and lets clicks through to the page. */
+.nav { position: sticky; top: 0; z-index: 10; pointer-events: none; }
+.nav .wrap {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-xs);
+  height: var(--nav-h); padding-top: var(--nav-top);
+  transition: opacity .2s ease-out, transform .2s ease-out, filter .2s ease-out;
+}
+.nav__pill, .nav .cta { pointer-events: auto; }
+/* Scrolling down hides the header, scrolling up brings it back (script.js
+   sets .is-hidden). Tabbing to it always shows it. */
+.nav.is-hidden:not(:has(:focus-visible)) .wrap { opacity: 0; transform: translateY(-.75rem); filter: blur(6px); }
+.nav.is-hidden:not(:has(:focus-visible)) .wrap > * { pointer-events: none; }
+.nav__pill { display: flex; align-items: center; height: 3rem; border-radius: var(--radius-pill); background: var(--muted); }
+.nav__logo { display: flex; align-items: center; height: 100%; padding-inline: var(--space-l) var(--space-s); color: var(--foreground); text-decoration: none; }
+.nav__logo svg { display: block; width: auto; height: 1.5rem; }
+.nav__logo:hover { color: var(--muted-foreground); }
+.nav__links, .nav__social { list-style: none; margin: 0; padding: 0; }
+.nav__links a, .nav__social a { display: flex; align-items: center; text-decoration: none; }
+.nav__links a:hover, .nav__links a[aria-current], .nav__social a:hover { color: var(--foreground); }
+
+@media (min-width: 761px) {
+  .nav__toggle, .nav__social { display: none; }
+  .nav__links { display: flex; gap: var(--space-xl); padding-inline: var(--space-xl); }
+  .nav__links a { height: 3rem; color: var(--muted-foreground-on-muted); }
+}
+
+/* Phones: the links and socials become a panel under the bar, opened by
+   the button next to the logo. script.js sets .is-open. Written as "not
+   761px and up" so zoomed, fractional widths can't fall between the two. */
+@media not all and (min-width: 761px) {
+  .nav__toggle {
+    display: grid; place-items: center; width: 2.75rem; height: 2.5rem; margin-right: var(--space-3xs); padding: 0;
+    /* One-off shape, not a token: the right-hand corners follow the curve
+       of the header pill around it. */
+    border: 0; border-radius: .5rem 1.25rem 1.25rem .5rem; background: none; color: var(--foreground); cursor: pointer;
+    transition: background-color .15s;
+  }
+  .nav__toggle:hover, .is-open .nav__toggle { background: color-mix(in srgb, var(--foreground) 10%, transparent); }
+  .nav__bars { position: relative; width: 1.125rem; height: .5rem; }
+  .nav__bars::before, .nav__bars::after { content: ""; position: absolute; left: 0; width: 100%; height: 2px; border-radius: 1px; background: currentColor; transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+  .nav__bars::before { top: 0; }
+  .nav__bars::after { bottom: 0; }
+  .is-open .nav__bars::before { transform: translateY(3px) rotate(45deg); }
+  .is-open .nav__bars::after { transform: translateY(-3px) rotate(-45deg); }
+
+  .nav__menu {
+    position: absolute; top: var(--nav-h); left: var(--gutter); right: var(--gutter);
+    max-height: calc(100vh - var(--nav-h) - var(--space-m)); max-height: calc(100dvh - var(--nav-h) - var(--space-m)); overflow-y: auto;
+    padding: var(--space-2xs) var(--space-l) var(--space-l); border-radius: var(--radius-l); background: var(--muted);
+    visibility: hidden; opacity: 0; transform: translateY(-.5rem);
+    transition: opacity .2s ease-out, transform .3s cubic-bezier(.2,.7,.2,1), visibility 0s .3s;
+  }
+  .is-open .nav__menu { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .nav__links a { min-height: 4rem; border-bottom: 1px solid var(--border); font-size: var(--step-1); }
+  .nav__social { margin-top: var(--space-l); }
+  .nav__social a { min-height: 2.25rem; color: var(--muted-foreground-on-muted); }
+
+  /* Dims the page behind the open menu; tapping it closes the menu. */
+  .nav::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--scrim); visibility: hidden; opacity: 0; transition: opacity .3s ease-out, visibility 0s .3s; }
+  .nav.is-open::before { pointer-events: auto; visibility: visible; opacity: 1; transition-delay: 0s; }
+}
+
+/* CTA */
+.cta {
+  display: inline-flex; align-items: center; height: 3rem; padding-inline: var(--space-l); border-radius: var(--radius-pill);
+  background: var(--primary); font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none;
+  transition: background-color .15s;
+}
+.cta, .cta:hover { color: var(--primary-foreground); }
+.cta:hover { background: color-mix(in oklch, var(--primary) 90%, transparent); }
+.cta:focus-visible { border-radius: var(--radius-pill); }
+
+/* Hero */
+.hero { padding-block: var(--space-section-xl) var(--space-section-l); }
+.hero h1 {
+  font-family: var(--font-heading); font-variation-settings: var(--font-heading-variation); font-weight: var(--font-heading-weight);
+  font-size: var(--step-4); line-height: 1.1; letter-spacing: var(--tracking-tight);
+  max-width: 22ch; margin: 0 0 var(--space-3xl); text-wrap: balance;
+}
+/* Ledgers are 16px, like the homepage Currently and Previously ledger.
+   The gap between label and value is exactly --space-m: text-box trims
+   the line spacing below the label and above the value, so only the
+   margin is left. Wrapped values keep their normal line spacing. Browsers
+   without text-box (Firefox for now) show about 5px more. */
+.ledger { display: grid; grid-template-columns: repeat(3, minmax(0, 15rem)); gap: var(--space-xl) var(--space-3xl); font-size: var(--step-0); line-height: 1.55; }
+.ledger dt { color: var(--muted-foreground); margin-bottom: var(--space-m); text-box: trim-end text; }
+.ledger dd { margin: 0; text-box: trim-start text; }
+.ledger a { text-decoration: none; }
+/* Each entry is one line. The second column can shrink and wrap, so a
+   long Previously line never pushes the page wider. */
+.ledger--hero { grid-template-columns: max-content minmax(0, max-content); column-gap: var(--space-hero-gap); }
+.ledger a:hover { text-decoration: underline; }
+/* Tall lines leave room for the company pills when an entry wraps. */
+.ledger--hero dd { line-height: 2.5rem; }
+/* The homepage ledger keeps its line spacing: its gap comes from the
+   tall lines above. */
+.ledger--hero dt { margin-bottom: var(--space-3xs); text-box: normal; }
+.ledger--hero dd { text-box: normal; }
+
+/* Company pill: a logo and name that link out, set inline in running text.
+   The left padding is a pixel short of --space-2xs to allow for the
+   border, so the logo sits the same distance from the top, bottom and
+   left edges. */
+.co-pill {
+  display: inline-flex; align-items: center; gap: var(--space-xs); vertical-align: middle;
+  height: 2rem; padding: 0 var(--space-s) 0 calc(var(--space-2xs) - 1px);
+  border: 1px solid var(--border); border-radius: var(--radius-pill);
+  background: var(--background); color: var(--foreground); line-height: 1.5; white-space: nowrap; text-decoration: none;
+  box-shadow: var(--shadow-xs); transition: box-shadow .2s ease-out;
+}
+.co-pill img { width: 1.25rem; height: 1.25rem; flex: none; }
+.ledger .co-pill:hover, .co-pill:hover { color: var(--foreground); text-decoration: none; box-shadow: var(--shadow-m); }
+.co-pill:focus-visible { border-radius: var(--radius-pill); }
+
+/* Sections */
+.section { padding-block: var(--space-section-l); }
+.section--flush-top { padding-top: 0; }
+.mono { font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+
+/* Projects: a grid of plates, newest first.
+   Two columns, one on phones. */
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-section-s) var(--space-xl); list-style: none; margin: 0; padding: 0; }
+/* Stagger: the right column starts a quarter of a card lower. A transform moves
+   the cards without changing row heights, so date order still runs
+   left to right. Two-column layouts only. */
+@media (min-width: 761px) {
+  .work > li:nth-child(even) { transform: translateY(var(--work-offset)); }
+}
+.plate { display: block; text-decoration: none; color: inherit; }
+.plate__img {
+  aspect-ratio: 3 / 2; border-radius: var(--radius-l); overflow: hidden;
+  background: var(--muted); position: relative;
+}
+.plate__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.plate:hover .plate__img img { transform: scale(1.015); }
+/* Caption type and spacing match the next project block (.next__text). */
+.plate__cap { display: grid; gap: var(--space-3xs); margin-top: var(--space-m); }
+.plate__title { font-size: var(--step-1); font-weight: 500; line-height: 1.4; }
+.plate__meta { color: var(--muted-foreground); }
+.plate:hover .plate__title { text-decoration: underline; text-underline-offset: .2em; }
+
+/* About */
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--space-5xl); }
+.about-intro { padding-block: var(--space-section-l) var(--space-section-s); align-items: start; }
+/* The portrait comes first in the source so phones show it above the
+   bio; from 761px up it moves to the right-hand column. */
+@media (min-width: 761px) {
+  .about-intro .portrait { grid-column: 2; grid-row: 1; }
+  .about-intro__copy { grid-column: 1; grid-row: 1; }
+}
+/* Every paragraph is body text on one measure; 35rem keeps lines at
+   about 66 characters. Secondary text, like project page body text. */
+.about__copy { max-width: 35rem; color: var(--muted-foreground); }
+.about__copy p { margin: 0 0 1.1em; }
+
+/* Experience (About page): the heading and span of years on the left,
+   the table on the right. */
+.xp-head {
+  font-family: var(--font-heading); font-variation-settings: var(--font-heading-variation); font-weight: var(--font-heading-weight); font-size: var(--step-2);
+  line-height: 1.2; letter-spacing: var(--tracking-snug); margin: 0;
+}
+.xp-head span { display: block; margin-top: var(--space-xs); color: var(--muted-foreground); }
+/* Half the page is too narrow for the table until about 1100px, so below
+   that the heading sits above a full-width table. */
+@media (max-width: 1100px) {
+  .split--xp { grid-template-columns: 1fr; }
+}
+/* Column headers are kept for screen readers but not shown, as on the
+   reference: company, role and years read clearly without them. */
+.xp { width: 100%; border-collapse: collapse; border-top: 1px solid var(--border); line-height: 1.5; }
+.xp tbody th, .xp td { text-align: left; vertical-align: baseline; padding: var(--space-m) var(--space-m) var(--space-m) 0; border-bottom: 1px solid var(--border); }
+.xp tbody th { font-weight: 500; width: 30%; }
+/* Company marks: decorative (the name follows), full colour, sized to the
+   cap height. */
+.xp__logo { display: inline-block; width: 1.25rem; height: 1.25rem; object-fit: contain; vertical-align: -.3em; margin-right: var(--space-xs); }
+.xp td:last-child { text-align: right; padding-right: 0; white-space: nowrap; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+/* A company with several roles gets one row header spanning them, and
+   no rule between its roles. */
+.xp .xp__first td { border-bottom: 0; padding-bottom: var(--space-3xs); }
+.xp .xp__more td { padding-top: var(--space-3xs); }
+/* Phones: company and years on one line, the role underneath, 4px apart
+   (the same gap as between two roles at one company). */
+@media (max-width: 760px) {
+  .xp tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3xs) var(--space-m); padding-block: var(--space-m); border-bottom: 1px solid var(--border); }
+  .xp tbody th, .xp td { padding: 0; border: 0; width: auto; }
+  .xp td:nth-child(2) { grid-row: 2; grid-column: 1 / -1; color: var(--muted-foreground); }
+  .xp td:last-child { grid-row: 1; grid-column: 2; }
+  /* Several roles: the company on its own line, then each role with its
+     years beside it. */
+  .xp tbody tr.xp__first { border-bottom: 0; padding-bottom: var(--space-3xs); }
+  .xp tbody tr.xp__more { padding-top: 0; }
+  .xp .xp__first td, .xp .xp__more td { padding-block: 0; }
+  .xp .xp__first th { grid-column: 1 / -1; }
+  .xp .xp__first td:nth-child(2) { grid-column: 1; }
+  .xp .xp__first td:last-child { grid-row: 2; }
+  .xp .xp__more td:first-child { grid-row: 1; grid-column: 1; color: var(--muted-foreground); }
+  .xp .xp__more td:last-child { grid-row: 1; grid-column: 2; }
+  /* Roles line up with the company name, past its logo. */
+  .xp tr:not(.xp__more) td:nth-child(2), .xp .xp__more td:first-child { padding-left: calc(1.25rem + var(--space-xs)); }
+}
+
+/* Icons and icon buttons. Icons are inline SVGs in currentColor, 24px. An
+   icon button gives the icon a 40px round hit area and goes from
+   --muted-foreground to --foreground on hover, like the phone menu's
+   socials. */
+.icon { display: block; flex: none; width: 1.5rem; height: 1.5rem; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: var(--radius-pill);
+  background: none; color: var(--muted-foreground); cursor: pointer; transition: color .15s;
+}
+.icon-btn:hover { color: var(--foreground); }
+.icon-btn:focus-visible { border-radius: var(--radius-pill); outline-offset: 0; }
+
+/* Footer: a dark surface that the page slides off at the bottom. The page
+   (main) sits above it with rounded bottom corners; the footer is pinned to
+   the bottom of the window underneath, so scrolling to the end reveals it.
+   It tucks under main's corners so they show on short pages too. Main is
+   at least a window tall, so short pages (404) don't load half-revealed.
+   Pinning is off on short windows, where the footer may not fit. */
+body > main { position: relative; z-index: 1; min-height: calc(100svh - var(--nav-h)); background: var(--background); border-radius: 0 0 var(--radius-xl) var(--radius-xl); padding-bottom: var(--space-section-l); }
+@media (min-height: 40rem) {
+  body > .footer { position: sticky; bottom: 0; z-index: 0; }
+}
+.footer { margin-top: calc(-1 * var(--radius-xl)); padding-top: calc(var(--radius-xl) + var(--space-section-xl)); background: var(--foreground); color: var(--background); overflow-x: clip; }
+.footer .wrap { container-type: inline-size; padding-bottom: var(--space-xl); }
+.footer :focus-visible { outline-color: var(--background); }
+.footer__label, .footer__hint { color: var(--muted-foreground-inverse); }
+.footer__label { margin: 0 0 var(--space-xs); }
+/* The email spans three quarters of the content width: 75cqi divided by
+   how many ems wide the address is (about 10). A one-off size, like
+   .stat__n, outside the type scale. */
+.footer__email {
+  display: block; padding: 0; border: 0; background: none; color: inherit; cursor: copy;
+  font: var(--font-heading-weight) calc(75cqi / 10)/1.1 var(--font-heading); font-variation-settings: var(--font-heading-variation); letter-spacing: var(--tracking-tight);
+  white-space: nowrap; transform-origin: left center; transition: transform .15s ease-out;
+}
+.footer__email:active { transform: scale(.98); }
+.footer__email:focus-visible { outline-offset: .1em; border-radius: var(--radius-s); }
+.footer__email:hover + .footer__hint, .footer__hint.is-copied { color: var(--background); }
+.footer__hint { display: flex; align-items: center; gap: var(--space-3xs); margin: var(--space-m) 0 0; transition: color .15s; }
+/* A tick appears to the left of "Copied to clipboard". */
+.footer__tick { display: none; flex: none; width: 1rem; height: 1rem; }
+.footer__hint.is-copied .footer__tick { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .footer__hint.is-copied .footer__tick { animation: tick-in .2s ease-out; }
+}
+@keyframes tick-in { from { opacity: 0; transform: scale(.5); } }
+.footer__base { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin-top: var(--space-section-xl); font-size: var(--step--1); color: var(--muted-foreground-inverse); }
+.footer__legal { margin: 0 auto 0 0; }
+.footer__social { display: flex; list-style: none; margin: 0 calc(-1 * var(--space-xs)) 0 0; padding: 0; }
+.footer .icon-btn { color: var(--muted-foreground-inverse); }
+.footer .icon-btn:hover { color: var(--background); }
+@media (max-width: 760px) {
+  .footer__base { flex-direction: column; align-items: flex-start; }
+  .footer__legal { margin: 0; }
+  .footer__social { margin: 0 0 0 calc(-1 * var(--space-xs)); }
+}
+
+/* Skip link */
+.skip { position: absolute; left: -999px; top: .5rem; background: var(--primary); color: var(--primary-foreground); padding: var(--space-xs) var(--space-s); border-radius: var(--radius-s); z-index: 20; }
+.skip:focus { left: .5rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.eyebrow { color: var(--muted-foreground); margin: 0 0 var(--space-m); }
+.lede { font-size: var(--step-1); color: var(--muted-foreground); }
+
+/* About side */
+.portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius-l); filter: grayscale(1); background: var(--muted); }
+/* Phones: a 3:2 landscape crop, the same ratio as the work plates, so the
+   bio starts sooner. */
+@media (max-width: 760px) {
+  .portrait { aspect-ratio: 3 / 2; }
+}
+
+/* Project pages: one centred article. The head spans --wrap and the text
+   sits on --measure. Figures come in three widths: --measure-wide by
+   default, .fig--text for --measure and .fig--full for --wrap. Spacing is
+   set here, between the article's children, so the components inside it
+   carry no margins. */
+.fig { margin: 0; }
+.article { padding-inline: var(--gutter); }
+.article > * { max-width: var(--measure); margin: 0 auto; }
+.article > * + * { margin-top: var(--space-l); }
+.article > h2 { margin-top: var(--space-section-l); }
+.article > h2 + * { margin-top: var(--space-s); }
+.article > .fig { max-width: var(--measure-wide); margin-top: var(--space-3xl); }
+.article > .fig--text { max-width: var(--measure); }
+.article > .fig--full, .article > .article__head { max-width: var(--wrap); }
+.article > .fig + *, .article > .insight, .article > .insight + * { margin-top: var(--space-3xl); }
+.article > h2 + .insight, .article > h2 + .stats { margin-top: var(--space-l); }
+.article > .article__head + .fig { margin-top: 0; }
+.article > .fig + h2, .article > .insight + h2 { margin-top: var(--space-section-l); }
+
+/* Body text is secondary (--muted-foreground) so the headings lead. */
+.article > p, .article > ul { font-size: var(--step-1); line-height: 1.65; color: var(--muted-foreground); }
+.article > ul { display: grid; gap: var(--space-xs); padding-left: var(--space-l); }
+.article > ul li::marker { color: var(--muted-foreground); }
+.article > h2, .sg-sec h2 {
+  font-family: var(--font-heading); font-variation-settings: var(--font-heading-variation); font-weight: var(--font-heading-weight); font-size: var(--step-2);
+  line-height: 1.25; letter-spacing: var(--tracking-snug); text-wrap: balance;
+}
+
+.article__head { padding-block: var(--space-section-l) var(--space-section-s); }
+.article__head h1, .about-intro h1 {
+  font-family: var(--font-heading); font-variation-settings: var(--font-heading-variation); font-weight: var(--font-heading-weight); font-size: var(--step-4);
+  line-height: 1.1; letter-spacing: var(--tracking-tight); max-width: 24ch; margin: 0 0 var(--space-3xl); text-wrap: balance;
+}
+.article__head .ledger { grid-template-columns: minmax(0, 13rem) minmax(0, 13rem) minmax(0, 22rem); }
+
+.insight { padding: var(--space-l) var(--space-xl); border-radius: var(--radius-l); background: var(--muted); }
+.insight p { margin: 0; line-height: 1.65; }
+.insight .insight__label { margin-bottom: var(--space-3xs); font-weight: 500; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-xl); }
+.stat { display: grid; gap: var(--space-3xs); align-content: start; }
+.stat__n { font-family: var(--font-heading); font-variation-settings: var(--font-heading-variation); font-weight: var(--font-heading-weight); font-size: clamp(2.5rem, 6vw, 3.5rem); line-height: 1; letter-spacing: var(--tracking-tight); color: var(--foreground); font-variant-numeric: tabular-nums; }
+.stat__l { font-size: var(--step--1); color: var(--muted-foreground); max-width: 22ch; }
+
+/* Links stay --foreground in muted body text, so they still read as links. */
+.doclink { color: var(--foreground); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: var(--space-4xs); }
+.doclink:hover { border-color: currentColor; }
+
+.fig__grid { display: grid; gap: var(--space-s); align-items: start; }
+.fig--2 .fig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fig--4 .fig__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fig__cell { background: var(--muted); border-radius: var(--radius-l); overflow: hidden; }
+.fig img { width: 100%; height: auto; }
+.fig figcaption { margin-top: var(--space-s); font-size: var(--step--1); color: var(--muted-foreground); text-align: center; }
+/* Videos and lone phone screens are capped to the window height and
+   centred on a plate, so they never need scrolling to see whole. */
+.fig--video .fig__cell, .fig--tall .fig__cell { padding: var(--space-section-xs); }
+/* For media with a pure black background, so the plate disappears into it.
+   Black isn't a token: it matches the video, not the palette. */
+.fig--black .fig__cell { background: #000; }
+/* Phone screens that come with their own rounded, transparent corners.
+   No plate and no clipping, so the screen's corners show at every size
+   instead of being cut by --radius-l. */
+.fig--screens .fig__cell { background: none; border-radius: 0; }
+.fig--video video, .fig--tall img { display: block; width: auto; max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: var(--radius-l); }
+/* Pause/play button on videos (script.js adds it), in the plate's bottom
+   right corner. A --background disc so it shows on grey and black plates
+   alike; the focus ring stands off it so it shows on both too. */
+.fig--video .fig__cell { position: relative; }
+.media-toggle { position: absolute; right: var(--space-s); bottom: var(--space-s); background: var(--background); color: var(--foreground); box-shadow: var(--shadow-s); transition: box-shadow .2s ease-out; }
+.media-toggle:hover { color: var(--foreground); box-shadow: var(--shadow-m); }
+.media-toggle:focus-visible { outline-offset: 2px; }
+.fig--black .media-toggle:focus-visible { outline-color: var(--background); }
+/* Two phone screens that stay side by side on phones, as on desktop. */
+.fig--pair .fig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Next project: image on the left, text level with its bottom edge on the
+   right. The whole thing is one link. The title and meta line match the
+   project plate's caption; the label is mono, --space-m above the title. */
+.next { max-width: calc(var(--measure-wide) + 2 * var(--gutter)); margin: 0 auto; padding: var(--space-section-xl) var(--gutter) var(--space-section-s); }
+.next .plate { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m) var(--space-2xl); align-items: end; }
+.next__text { padding-bottom: var(--space-xs); }
+.next__text p { margin: 0; color: var(--muted-foreground); }
+.next__text h2 { margin: var(--space-m) 0 var(--space-3xs); font-size: var(--step-1); font-weight: 500; line-height: 1.4; }
+.next .plate:hover h2 { text-decoration: underline; text-underline-offset: .2em; }
+
+/* ---------------------------------------------------------------
+   Style guide (internal reference page, /style-guide)
+   Layout only: every value below comes from the tokens above.
+   --------------------------------------------------------------- */
+.sg { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding-inline: var(--gutter); }
+.sg-sec { padding-block: var(--space-m) var(--space-section-l); border-top: 1px solid var(--border); }
+.sg-sec > h2 { margin: 0 0 var(--space-l); }
+.sg-sec > h3 { margin: var(--space-3xl) 0 var(--space-xs); font-size: var(--step-1); font-weight: 500; line-height: 1.4; }
+.sg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--space-l); margin: 0 0 var(--space-xl); padding: 0; list-style: none; }
+.sg-swatch { display: grid; gap: var(--space-xs); margin: 0; }
+.sg-swatch__chip { height: 4.5rem; border-radius: var(--radius-s); border: 1px solid var(--border); }
+.sg-swatch__name { font-size: var(--step--1); line-height: 1.4; }
+.sg-swatch__token { display: block; font-family: var(--font-mono); font-size: var(--step--2); color: var(--muted-foreground); }
+
+.sg-spec { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: var(--space-xs) var(--space-2xl); align-items: baseline; border-top: 1px solid var(--border); padding-block: var(--space-l); }
+.sg-spec:last-child { border-bottom: 1px solid var(--border); }
+.sg-spec__meta { font-family: var(--font-mono); font-size: var(--step--2); color: var(--muted-foreground); line-height: 1.5; }
+.sg-spec__meta b { display: block; font-weight: 400; color: var(--foreground); }
+.sg-spec__demo { min-width: 0; overflow-wrap: anywhere; }
+
+.sg-demo.sg-demo--footer { padding: 0; overflow: hidden; }
+.sg-demo--footer .footer { margin-top: 0; padding-top: var(--space-section-s); }
+.sg-demo { border: 1px dashed var(--border); border-radius: var(--radius-s); padding: var(--space-section-xs); margin: 0 0 var(--space-xl); }
+.sg-demo > :first-child { margin-top: 0; }
+.sg-note { font-size: var(--step--1); color: var(--muted-foreground); max-width: var(--measure); margin: 0 0 var(--space-xl); }
+.sg-note code, .sg-inline-token { font-family: var(--font-mono); font-size: var(--step--2); color: var(--foreground); white-space: nowrap; }
+
+.sg-bar { background: var(--muted); border-left: 2px solid var(--foreground); height: 1.1rem; border-radius: 0 var(--radius-xs) var(--radius-xs) 0; max-width: 100%; }
+.sg-space { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); gap: var(--space-2xs) var(--space-l); align-items: center; font-family: var(--font-mono); font-size: var(--step--2); color: var(--muted-foreground); }
+
+@media (max-width: 760px) {
+  .ledger { grid-template-columns: 1fr 1fr; }
+  .work { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; }
+  .article__head .ledger { grid-template-columns: 1fr 1fr; }
+  .fig--2:not(.fig--pair) .fig__grid { grid-template-columns: 1fr; }
+  /* A lone phone screen is a column of its own here, so it's capped lower. */
+  .fig--tall img { max-height: 50vh; }
+  .stat__l { max-width: none; }
+  .fig--4 .fig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .next .plate { grid-template-columns: 1fr; }
+  .next__text { padding-bottom: 0; }
+  .ledger--hero { grid-template-columns: 1fr; row-gap: var(--space-l); }
+  .sg-spec { grid-template-columns: 1fr; gap: var(--space-2xs); }
+  .sg-space { grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr); }
+}
+
+@media (max-width: 420px) {
+  .ledger, .article__head .ledger { grid-template-columns: 1fr; }
+}
