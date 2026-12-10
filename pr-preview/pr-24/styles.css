@@ -488,7 +488,7 @@ body > main { position: relative; z-index: 1; min-height: calc(100svh - var(--na
    Style guide (internal reference page, /style-guide)
    Layout only: every value below comes from the tokens above.
    --------------------------------------------------------------- */
-.sg { max-width: calc(var(--measure-wide) + 2 * var(--gutter)); margin: 0 auto; padding-inline: var(--gutter); }
+.sg { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding-inline: var(--gutter); }
 .sg-sec { padding-block: var(--space-m) var(--space-section-l); border-top: 1px solid var(--border); }
 .sg-sec > h2 { margin: 0 0 var(--space-l); }
 .sg-sec > h3 { margin: var(--space-3xl) 0 var(--space-xs); font-size: var(--step-1); font-weight: 500; line-height: 1.4; }
@@ -508,7 +508,7 @@ body > main { position: relative; z-index: 1; min-height: calc(100svh - var(--na
 .sg-demo--footer .footer { margin-top: 0; padding-top: var(--space-section-s); }
 .sg-demo { border: 1px dashed var(--border); border-radius: var(--radius-s); padding: var(--space-section-xs); margin: 0 0 var(--space-xl); }
 .sg-demo > :first-child { margin-top: 0; }
-.sg-note { font-size: var(--step--1); color: var(--muted-foreground); max-width: 48ch; margin: 0 0 var(--space-xl); }
+.sg-note { font-size: var(--step--1); color: var(--muted-foreground); max-width: var(--measure); margin: 0 0 var(--space-xl); }
 .sg-note code, .sg-inline-token { font-family: var(--font-mono); font-size: var(--step--2); color: var(--foreground); white-space: nowrap; }
 
 .sg-bar { background: var(--muted); border-left: 2px solid var(--foreground); height: 1.1rem; border-radius: 0 var(--radius-xs) var(--radius-xs) 0; max-width: 100%; }

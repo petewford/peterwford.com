@@ -53,17 +53,17 @@
 
     <section class="sg-sec" aria-labelledby="sg1">
       <h2 id="sg1">Colour</h2>
-      <p class="sg-note">shadcn/ui’s Zinc theme, with shadcn’s token names and oklch values, so a new preset’s <code>:root</code> can be pasted over them. The palette is monochrome: links darken and titles underline on hover, with no accent colour. Only the tokens the site uses are defined. The preset’s <code>--ring</code> is left out: at 2.6:1 on white it’s too faint for a focus ring, so focus rings use <code>--foreground</code>. The site is light only — there is no dark mode, so these are the values every visitor sees.</p>
+      <p class="sg-note">shadcn/ui’s Zinc theme, using shadcn’s token names so a new preset’s <code>:root</code> can be pasted into styles.css, where the values are stored in oklch. They’re shown here in hex. The palette is monochrome: links darken and titles underline on hover. Two tokens aren’t from shadcn: <code>--muted-foreground-on-muted</code> is a slightly darker grey so secondary text on grey panels passes contrast, and <code>--muted-foreground-inverse</code> is for grey text in the dark footer. The preset’s <code>--ring</code> is too faint for focus rings (2.6:1), so they use <code>--foreground</code>. The site is light only, so these are the values every visitor sees.</p>
       <ul class="sg-grid">
         <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--background);"></div><p class="sg-swatch__name">Page background<span class="sg-swatch__token">--background · <span data-token="--background">…</span></span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--foreground);"></div><p class="sg-swatch__name">Primary text, results numbers, focus rings and the footer<span class="sg-swatch__token">--foreground · <span data-token="--foreground">…</span></span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--primary);"></div><p class="sg-swatch__name">Get in touch and the skip link<span class="sg-swatch__token">--primary · <span data-token="--primary">…</span></span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--primary-foreground);"></div><p class="sg-swatch__name">Text on --primary<span class="sg-swatch__token">--primary-foreground · <span data-token="--primary-foreground">…</span></span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted);"></div><p class="sg-swatch__name">Image backgrounds, insights, header pill and menu<span class="sg-swatch__token">--muted · <span data-token="--muted">…</span></span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted-foreground);"></div><p class="sg-swatch__name">Secondary text and the headline’s italic word<span class="sg-swatch__token">--muted-foreground · <span data-token="--muted-foreground">…</span></span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--border);"></div><p class="sg-swatch__name">Hairlines and borders<span class="sg-swatch__token">--border · <span data-token="--border">…</span></span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted-foreground-on-muted);"></div><p class="sg-swatch__name">Secondary text on --muted: header links and the phone menu. Not a shadcn token: --muted-foreground with a tenth of --foreground mixed in, for 5.2:1<span class="sg-swatch__token">--muted-foreground-on-muted · <span data-token="--muted-foreground-on-muted">…</span></span></p></li>
-        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted-foreground-inverse);"></div><p class="sg-swatch__name">Secondary text on the --foreground footer. Not a shadcn token: it’s Zinc’s dark-theme --muted-foreground<span class="sg-swatch__token">--muted-foreground-inverse · <span data-token="--muted-foreground-inverse">…</span></span></p></li></ul>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--foreground);"></div><p class="sg-swatch__name">Main text<span class="sg-swatch__token">--foreground · <span data-token="--foreground">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--primary);"></div><p class="sg-swatch__name">Buttons<span class="sg-swatch__token">--primary · <span data-token="--primary">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--primary-foreground);"></div><p class="sg-swatch__name">Button text<span class="sg-swatch__token">--primary-foreground · <span data-token="--primary-foreground">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted);"></div><p class="sg-swatch__name">Grey panels<span class="sg-swatch__token">--muted · <span data-token="--muted">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted-foreground);"></div><p class="sg-swatch__name">Secondary text<span class="sg-swatch__token">--muted-foreground · <span data-token="--muted-foreground">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--border);"></div><p class="sg-swatch__name">Borders<span class="sg-swatch__token">--border · <span data-token="--border">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted-foreground-on-muted);"></div><p class="sg-swatch__name">Secondary text on grey<span class="sg-swatch__token">--muted-foreground-on-muted · <span data-token="--muted-foreground-on-muted">…</span></span></p></li>
+        <li class="sg-swatch"><div class="sg-swatch__chip" style="background: var(--muted-foreground-inverse);"></div><p class="sg-swatch__name">Footer secondary text<span class="sg-swatch__token">--muted-foreground-inverse · <span data-token="--muted-foreground-inverse">…</span></span></p></li></ul>
     </section>
 
     <section class="sg-sec" aria-labelledby="sg2">
@@ -276,11 +276,25 @@
   (function () {
     var root = document.documentElement;
 
+    // Colour tokens are stored in oklch; show them in hex. The browser
+    // resolves the token (including color-mix) and a 1px canvas turns the
+    // result into sRGB.
+    var probe = document.createElement("span");
+    probe.hidden = true;
+    document.body.appendChild(probe);
+    var ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    function toHex(token) {
+      probe.style.color = "var(" + token + ")";
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = getComputedStyle(probe).color;
+      ctx.fillRect(0, 0, 1, 1);
+      var d = ctx.getImageData(0, 0, 1, 1).data;
+      return "#" + [d[0], d[1], d[2]].map(function (n) { return n.toString(16).padStart(2, "0"); }).join("");
+    }
+
     function sync() {
-      var cs = getComputedStyle(root);
       document.querySelectorAll("[data-token]").forEach(function (el) {
-        var v = cs.getPropertyValue(el.dataset.token).trim();
-        if (v) el.textContent = v;
+        el.textContent = toHex(el.dataset.token);
       });
       document.querySelectorAll(".sg-spec__demo").forEach(function (demo) {
         var row = demo.closest(".sg-spec");
