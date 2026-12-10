@@ -449,7 +449,12 @@ body > main { position: relative; z-index: 1; min-height: calc(100svh - var(--na
   font-family: var(--font-heading); font-variation-settings: var(--font-heading-variation); font-weight: var(--font-heading-weight); font-size: var(--step-4);
   line-height: 1.1; letter-spacing: var(--tracking-tight); max-width: 24ch; margin: 0 0 var(--space-3xl); text-wrap: balance;
 }
-.article__head .ledger { grid-template-columns: minmax(0, 13rem) minmax(0, 13rem) minmax(0, 22rem); }
+/* Role, Timeline, Disciplines and Outcome: four across from 1101px, two
+   by two below that (the phone rules further down take over at 760px). */
+.article__head .ledger { grid-template-columns: minmax(0, 13rem) minmax(0, 13rem) minmax(0, 22rem) minmax(0, 16rem); }
+@media (max-width: 1100px) {
+  .article__head .ledger { grid-template-columns: repeat(2, minmax(0, 22rem)); }
+}
 
 .insight { padding: var(--space-l) var(--space-xl); border-radius: var(--radius-l); background: var(--muted); }
 .insight p { margin: 0; line-height: 1.65; }
@@ -481,6 +486,14 @@ body > main { position: relative; z-index: 1; min-height: calc(100svh - var(--na
    instead of being cut by --radius-l. */
 .fig--screens .fig__cell { background: none; border-radius: 0; }
 .fig--video video, .fig--tall img { display: block; width: auto; max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: var(--radius-l); }
+/* Pause/play button on videos (script.js adds it), in the plate's bottom
+   right corner. A --background disc so it shows on grey and black plates
+   alike; the focus ring stands off it so it shows on both too. */
+.fig--video .fig__cell { position: relative; }
+.media-toggle { position: absolute; right: var(--space-s); bottom: var(--space-s); background: var(--background); color: var(--foreground); box-shadow: var(--shadow-s); transition: box-shadow .2s ease-out; }
+.media-toggle:hover { color: var(--foreground); box-shadow: var(--shadow-m); }
+.media-toggle:focus-visible { outline-offset: 2px; }
+.fig--black .media-toggle:focus-visible { outline-color: var(--background); }
 /* Two phone screens that stay side by side on phones, as on desktop. */
 .fig--pair .fig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
