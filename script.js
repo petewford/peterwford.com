@@ -40,12 +40,27 @@
     }, { passive: true });
   }
 
-  // Respect reduced motion: stop autoplaying videos and give people controls
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.querySelectorAll("video[autoplay]").forEach(function (v) {
-      v.removeAttribute("autoplay");
-      v.pause();
-      v.controls = true;
+  // Case-study videos: silent loops that play only while at least half on
+  // screen, so they don't download or run out of sight. With reduced motion
+  // on they never start by themselves, and the setting is followed if it
+  // changes. The markup has no autoplay, so without this they sit still.
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if ("IntersectionObserver" in window) {
+    document.querySelectorAll(".fig--video video").forEach(function (v) {
+      var onScreen = false;
+      var update = function () {
+        if (onScreen && !reduceMotion.matches) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) {
+          v.pause();
+        }
+      };
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[entries.length - 1].isIntersecting;
+        update();
+      }, { threshold: 0.5 }).observe(v);
+      reduceMotion.addEventListener("change", update);
     });
   }
 
