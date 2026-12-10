@@ -217,13 +217,14 @@ img { max-width: 100%; display: block; }
   max-width: 22ch; margin: 0 0 var(--space-3xl); text-wrap: balance;
 }
 .hero h1 em { font-style: italic; color: var(--muted-foreground); }
-/* Ledgers match the homepage Currently and Previously ledger: 16px, with
-   about 17px between label and value. That one gets most of its gap from
-   tall lines for the company pills, so other ledgers use a margin instead
-   and keep normal leading when a value wraps. */
+/* Ledgers are 16px, like the homepage Currently and Previously ledger.
+   The gap between label and value is exactly --space-m: text-box trims
+   the line spacing below the label and above the value, so only the
+   margin is left. Wrapped values keep their normal line spacing. Browsers
+   without text-box (Firefox for now) show about 5px more. */
 .ledger { display: grid; grid-template-columns: repeat(3, minmax(0, 15rem)); gap: var(--space-xl) var(--space-3xl); font-size: var(--step-0); line-height: 1.55; }
-.ledger dt { color: var(--muted-foreground); margin-bottom: var(--space-s); }
-.ledger dd { margin: 0; }
+.ledger dt { color: var(--muted-foreground); margin-bottom: var(--space-m); text-box: trim-end text; }
+.ledger dd { margin: 0; text-box: trim-start text; }
 .ledger a { text-decoration: none; }
 /* Each entry is one line. The second column can shrink and wrap, so a
    long Previously line never pushes the page wider. */
@@ -231,7 +232,10 @@ img { max-width: 100%; display: block; }
 .ledger a:hover { text-decoration: underline; }
 /* Tall lines leave room for the company pills when an entry wraps. */
 .ledger--hero dd { line-height: 2.5rem; }
-.ledger--hero dt { margin-bottom: var(--space-3xs); }
+/* The homepage ledger keeps its line spacing: its gap comes from the
+   tall lines above. */
+.ledger--hero dt { margin-bottom: var(--space-3xs); text-box: normal; }
+.ledger--hero dd { text-box: normal; }
 
 /* Company pill: a logo and name that link out, set inline in running text.
    The left padding is a pixel short of --space-2xs to allow for the
