@@ -216,7 +216,6 @@ img { max-width: 100%; display: block; }
   font-size: var(--step-4); line-height: 1.1; letter-spacing: var(--tracking-tight);
   max-width: 22ch; margin: 0 0 var(--space-3xl); text-wrap: balance;
 }
-.hero h1 em { font-style: italic; color: var(--muted-foreground); }
 /* Ledgers are 16px, like the homepage Currently and Previously ledger.
    The gap between label and value is exactly --space-m: text-box trims
    the line spacing below the label and above the value, so only the
@@ -252,15 +251,9 @@ img { max-width: 100%; display: block; }
 .ledger .co-pill:hover, .co-pill:hover { color: var(--foreground); text-decoration: none; box-shadow: var(--shadow-m); }
 .co-pill:focus-visible { border-radius: var(--radius-pill); }
 
-/* Section headings */
+/* Sections */
 .section { padding-block: var(--space-section-l); }
 .section--flush-top { padding-top: 0; }
-.section__head {
-  display: flex; justify-content: space-between; align-items: baseline;
-  border-top: 1px solid var(--border); padding-top: var(--space-m); margin-bottom: var(--space-2xl);
-  font-size: var(--step--1); color: var(--muted-foreground);
-}
-.section__head h2 { font: inherit; color: var(--foreground); margin: 0; }
 .mono { font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
 
 /* Projects: a grid of plates, newest first.
@@ -295,8 +288,8 @@ img { max-width: 100%; display: block; }
   .about-intro__copy { grid-column: 1; grid-row: 1; }
 }
 /* Every paragraph is body text on one measure; 35rem keeps lines at
-   about 66 characters. */
-.about__copy { max-width: 35rem; }
+   about 66 characters. Secondary text, like project page body text. */
+.about__copy { max-width: 35rem; color: var(--muted-foreground); }
 .about__copy p { margin: 0 0 1.1em; }
 
 /* Experience (About page): the heading and span of years on the left,
@@ -438,7 +431,8 @@ body > main { position: relative; z-index: 1; min-height: calc(100svh - var(--na
 .article > .article__head + .fig { margin-top: 0; }
 .article > .fig + h2, .article > .insight + h2 { margin-top: var(--space-section-l); }
 
-.article > p, .article > ul { font-size: var(--step-1); line-height: 1.65; }
+/* Body text is secondary (--muted-foreground) so the headings lead. */
+.article > p, .article > ul { font-size: var(--step-1); line-height: 1.65; color: var(--muted-foreground); }
 .article > ul { display: grid; gap: var(--space-xs); padding-left: var(--space-l); }
 .article > ul li::marker { color: var(--muted-foreground); }
 .article > h2, .sg-sec h2 {
@@ -462,7 +456,8 @@ body > main { position: relative; z-index: 1; min-height: calc(100svh - var(--na
 .stat__n { font-family: var(--font-heading); font-variation-settings: var(--font-heading-variation); font-weight: var(--font-heading-weight); font-size: clamp(2.5rem, 6vw, 3.5rem); line-height: 1; letter-spacing: var(--tracking-tight); color: var(--foreground); font-variant-numeric: tabular-nums; }
 .stat__l { font-size: var(--step--1); color: var(--muted-foreground); max-width: 22ch; }
 
-.doclink { font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: var(--space-4xs); }
+/* Links stay --foreground in muted body text, so they still read as links. */
+.doclink { color: var(--foreground); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: var(--space-4xs); }
 .doclink:hover { border-color: currentColor; }
 
 .fig__grid { display: grid; gap: var(--space-s); align-items: start; }
@@ -482,15 +477,17 @@ body > main { position: relative; z-index: 1; min-height: calc(100svh - var(--na
    instead of being cut by --radius-l. */
 .fig--screens .fig__cell { background: none; border-radius: 0; }
 .fig--video video, .fig--tall img { display: block; width: auto; max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: var(--radius-l); }
+/* Two phone screens that stay side by side on phones, as on desktop. */
+.fig--pair .fig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* Next project: image on the left, text level with its bottom edge on the
-   right. The whole thing is one link. */
+   right. The whole thing is one link. The title and meta line match the
+   project plate's caption; the label is mono, --space-m above the title. */
 .next { max-width: calc(var(--measure-wide) + 2 * var(--gutter)); margin: 0 auto; padding: var(--space-section-xl) var(--gutter) var(--space-section-s); }
 .next .plate { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m) var(--space-2xl); align-items: end; }
 .next__text { padding-bottom: var(--space-xs); }
 .next__text p { margin: 0; color: var(--muted-foreground); }
-.next__text .next__label { font-size: var(--step--1); }
-.next__text h2 { margin: var(--space-3xs) 0; font-size: var(--step-1); font-weight: 500; line-height: 1.4; }
+.next__text h2 { margin: var(--space-m) 0 var(--space-3xs); font-size: var(--step-1); font-weight: 500; line-height: 1.4; }
 .next .plate:hover h2 { text-decoration: underline; text-underline-offset: .2em; }
 
 /* ---------------------------------------------------------------
@@ -528,7 +525,10 @@ body > main { position: relative; z-index: 1; min-height: calc(100svh - var(--na
   .work { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr; }
   .article__head .ledger { grid-template-columns: 1fr 1fr; }
-  .fig--2 .fig__grid { grid-template-columns: 1fr; }
+  .fig--2:not(.fig--pair) .fig__grid { grid-template-columns: 1fr; }
+  /* A lone phone screen is a column of its own here, so it's capped lower. */
+  .fig--tall img { max-height: 50vh; }
+  .stat__l { max-width: none; }
   .fig--4 .fig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .next .plate { grid-template-columns: 1fr; }
   .next__text { padding-bottom: 0; }
