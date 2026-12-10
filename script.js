@@ -110,4 +110,8 @@
       if (window.scrollY < max - 1) window.scrollTo({ top: max });
     });
   }
+
+  // Footer ©: the year in the HTML is a fallback; this keeps it current.
+  var year = String(new Date().getFullYear());
+  document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = year; });
 })();
