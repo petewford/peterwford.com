@@ -40,12 +40,52 @@
     }, { passive: true });
   }
 
-  // Respect reduced motion: stop autoplaying videos and give people controls
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.querySelectorAll("video[autoplay]").forEach(function (v) {
-      v.removeAttribute("autoplay");
-      v.pause();
-      v.controls = true;
+  // Case-study videos: silent loops that play only while at least half on
+  // screen, so they don't download or run out of sight. With reduced motion
+  // on they never start by themselves, and the setting is followed if it
+  // changes. The markup has no autoplay and native controls, so without
+  // this they sit still and can be played by hand. Here the native controls
+  // give way to one pause/play button; once someone uses it, their choice
+  // wins over scrolling and the motion setting.
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var mediaIcons = {
+    pause: '<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+    play: '<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>'
+  };
+  if ("IntersectionObserver" in window) {
+    document.querySelectorAll(".fig--video video").forEach(function (v) {
+      var onScreen = false;
+      var wanted = null; // null until the button is used, then true or false
+      v.controls = false;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "icon-btn media-toggle";
+      v.parentNode.appendChild(btn);
+      var sync = function () {
+        btn.innerHTML = v.paused ? mediaIcons.play : mediaIcons.pause;
+        btn.setAttribute("aria-label", v.paused ? "Play video" : "Pause video");
+      };
+      v.addEventListener("play", sync);
+      v.addEventListener("pause", sync);
+      sync();
+      var update = function () {
+        var play = wanted === null ? !reduceMotion.matches : wanted;
+        if (onScreen && play) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) {
+          v.pause();
+        }
+      };
+      btn.addEventListener("click", function () {
+        wanted = v.paused;
+        update();
+      });
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[entries.length - 1].isIntersecting;
+        update();
+      }, { threshold: 0.5 }).observe(v);
+      reduceMotion.addEventListener("change", update);
     });
   }
 
@@ -110,4 +150,8 @@
       if (window.scrollY < max - 1) window.scrollTo({ top: max });
     });
   }
+
+  // Footer ©: the year in the HTML is a fallback; this keeps it current.
+  var year = String(new Date().getFullYear());
+  document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = year; });
 })();
