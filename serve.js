@@ -22,6 +22,8 @@ const types = {
   '.mp4': 'video/mp4',
   '.pdf': 'application/pdf',
   '.woff2': 'font/woff2',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 function resolve(urlPath) {
