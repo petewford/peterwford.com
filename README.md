@@ -14,6 +14,8 @@ Pete Ford's portfolio. Plain HTML and CSS, hosted on GitHub Pages at [www.peterw
 - `assets/video/` holds `.mp4` videos and their `.webp` poster frames.
 - `assets/docs/` holds PDFs linked from the case studies.
 - `assets/og/` holds the social share images (1200×630).
+- `sitemap.xml` lists the pages for search engines. Add a line when you add a page, using the URL from the page's
+  canonical tag. `robots.txt` points to the sitemap and keeps PR previews out of search.
 - `CNAME` tells GitHub Pages to serve the site at www.peterwford.com. The deploy copies it to `gh-pages` each time,
   so don't delete it: without it, the next deploy would remove the custom domain.
 - `.github/pull_request_template.md` is the format for PR descriptions.
