@@ -1,0 +1,5 @@
+# PR previews are copies of the site for review, so keep them out of search.
+User-agent: *
+Disallow: /pr-preview/
+
+Sitemap: https://www.peterwford.com/sitemap.xml
