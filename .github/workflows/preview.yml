@@ -35,6 +35,7 @@ jobs:
           source-dir: _site
           preview-branch: gh-pages
           umbrella-dir: pr-preview
+          pages-base-url: www.peterwford.com
           action: ${{ github.event.action == 'closed' && 'remove' || 'deploy' }}
           comment: false
 

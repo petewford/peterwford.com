@@ -1,6 +1,6 @@
 # peterwford.com
 
-Pete Ford's portfolio. Plain HTML and CSS, hosted on GitHub Pages. There's no build step: what's in this repo is what gets served.
+Pete Ford's portfolio. Plain HTML and CSS, hosted on GitHub Pages at [www.peterwford.com](https://www.peterwford.com). There's no build step: what's in this repo is what gets served.
 
 ## Structure
 
@@ -14,6 +14,8 @@ Pete Ford's portfolio. Plain HTML and CSS, hosted on GitHub Pages. There's no bu
 - `assets/video/` holds `.mp4` videos and their `.webp` poster frames.
 - `assets/docs/` holds PDFs linked from the case studies.
 - `assets/og/` holds the social share images (1200×630).
+- `CNAME` tells GitHub Pages to serve the site at www.peterwford.com. The deploy copies it to `gh-pages` each time,
+  so don't delete it: without it, the next deploy would remove the custom domain.
 - `.github/pull_request_template.md` is the format for PR descriptions.
 - `CLAUDE.md` holds the instructions Claude Code follows in this repo, including using that format.
 
@@ -47,4 +49,5 @@ GitHub Pages serves the `gh-pages` branch, not `main`. Two workflows in `.github
 Both use `.github/scripts/assemble-site.sh`, which copies only the files Pages should serve (no `serve.js`,
 README, `CLAUDE.md` or workflow files). Previews live under a subfolder, so keep links between pages relative (`./`, not `/`).
 
-If the site moves to a custom domain, set `pages-base-url` in `preview.yml` so the pinned links use it.
+Previews are served at `www.peterwford.com/pr-preview/pr-<number>/`. If the domain changes, update both `CNAME` and
+`pages-base-url` in `preview.yml`.
